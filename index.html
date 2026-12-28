@@ -34,7 +34,22 @@
   .app {
     display: flex;
     height: 100vh;
-    width: 100vw;
+    height: 100dvh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 40;
+  }
+
+  .backdrop.show {
+    display: block;
   }
 
   /* Sidebar */
@@ -46,8 +61,8 @@
     display: flex;
     flex-direction: column;
     border-right: 1px solid rgba(0, 0, 0, 0.15);
-    transition: margin-left 0.22s ease;
-    z-index: 20;
+    transition: margin-left 0.22s ease, transform 0.22s ease;
+    z-index: 50;
   }
 
   .sidebar.collapsed {
@@ -55,7 +70,7 @@
   }
 
   .sidebar-header {
-    padding: 16px 16px 12px;
+    padding: 14px 14px 12px;
     background: linear-gradient(135deg, var(--pri), var(--pri-dark));
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
@@ -67,6 +82,33 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sidebar-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .close-sidebar-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .close-sidebar-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
   }
 
   .badge-count {
@@ -142,6 +184,7 @@
   .file-list {
     flex: 1;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     padding: 8px;
     display: flex;
     flex-direction: column;
@@ -326,8 +369,11 @@
 
   .viewer-wrap {
     flex: 1;
+    min-height: 0;
     position: relative;
     background: #fff;
+    overflow: hidden;
+    -webkit-overflow-scrolling: touch;
   }
 
   iframe#viewer {
@@ -339,18 +385,58 @@
   }
 
   @media (max-width: 768px) {
-    :root { --sidebar-w: 260px; }
-    .current-date { display: none; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(82vw, 300px);
+      min-width: 0;
+      margin-left: 0 !important;
+      transform: translateX(-100%);
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .topbar {
+      padding: 0 10px;
+      gap: 8px;
+    }
+
+    .topbar-left {
+      gap: 8px;
+    }
+
+    .current-date {
+      display: none;
+    }
+
+    .btn {
+      padding: 6px 9px;
+      min-height: 36px;
+    }
+
+    .btn-label {
+      display: none;
+    }
   }
 </style>
 </head>
 <body>
 <div class="app">
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <h1>
         <span>H Design</span>
-        <span class="badge-count" id="totalCount">0 ไฟล์</span>
+        <span class="sidebar-header-right">
+          <span class="badge-count" id="totalCount">0 ไฟล์</span>
+          <button type="button" id="closeSidebar" class="close-sidebar-btn" title="ซ่อนเมนู" aria-label="ซ่อนเมนู">✕</button>
+        </span>
       </h1>
       <p class="sidebar-sub">เลือกไฟล์ HTML จากเมนูด้านซ้าย</p>
     </div>
@@ -380,10 +466,10 @@
         <span class="current-date" id="currentDate"></span>
       </div>
       <div class="topbar-right">
-        <button type="button" id="prevBtn" class="btn" title="ไฟล์ก่อนหน้า">◀ ก่อนหน้า</button>
-        <button type="button" id="nextBtn" class="btn" title="ไฟล์ถัดไป">ถัดไป ▶</button>
-        <button type="button" id="reloadBtn" class="btn" title="โหลดหน้านี้ใหม่">↻ รีโหลด</button>
-        <a id="openNewTab" class="btn btn-primary" href="#" target="_blank" rel="noopener">↗ เปิดแท็บใหม่</a>
+        <button type="button" id="prevBtn" class="btn" title="ไฟล์ก่อนหน้า">◀<span class="btn-label"> ก่อนหน้า</span></button>
+        <button type="button" id="nextBtn" class="btn" title="ไฟล์ถัดไป"><span class="btn-label">ถัดไป </span>▶</button>
+        <button type="button" id="reloadBtn" class="btn" title="โหลดหน้านี้ใหม่">↻<span class="btn-label"> รีโหลด</span></button>
+        <a id="openNewTab" class="btn btn-primary" href="#" target="_blank" rel="noopener" title="เปิดในแท็บใหม่">↗<span class="btn-label"> เปิดแท็บใหม่</span></a>
       </div>
     </div>
 
@@ -418,6 +504,8 @@
   let selectedFile = null;
 
   const sidebarEl = document.getElementById("sidebar");
+  const backdropEl = document.getElementById("backdrop");
+  const closeSidebarEl = document.getElementById("closeSidebar");
   const fileListEl = document.getElementById("fileList");
   const totalCountEl = document.getElementById("totalCount");
   const searchInputEl = document.getElementById("searchInput");
@@ -430,6 +518,42 @@
   const reloadBtnEl = document.getElementById("reloadBtn");
   const openNewTabEl = document.getElementById("openNewTab");
   const viewerEl = document.getElementById("viewer");
+
+  const mobileMedia = window.matchMedia("(max-width: 768px)");
+
+  function isMobile() {
+    return mobileMedia.matches;
+  }
+
+  function openSidebar() {
+    if (isMobile()) {
+      sidebarEl.classList.add("open");
+      backdropEl.classList.add("show");
+    } else {
+      sidebarEl.classList.remove("collapsed");
+    }
+  }
+
+  function closeSidebar() {
+    if (isMobile()) {
+      sidebarEl.classList.remove("open");
+      backdropEl.classList.remove("show");
+    } else {
+      sidebarEl.classList.add("collapsed");
+    }
+  }
+
+  function toggleSidebar() {
+    if (isMobile()) {
+      if (sidebarEl.classList.contains("open")) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
+    } else {
+      sidebarEl.classList.toggle("collapsed");
+    }
+  }
 
   function formatDate(isoStr) {
     const d = new Date(isoStr);
@@ -483,7 +607,7 @@
           </div>
         </span>
       `;
-      btn.addEventListener("click", () => selectFile(file.name));
+      btn.addEventListener("click", () => selectFile(file.name, true, true));
       fileListEl.appendChild(btn);
     });
 
@@ -496,7 +620,7 @@
     nextBtnEl.disabled = idx === -1 || idx >= files.length - 1;
   }
 
-  function selectFile(fileName, updateHash = true) {
+  function selectFile(fileName, updateHash = true, autoCloseMobile = false) {
     const file = HTML_FILES.find((f) => f.name === fileName);
     if (!file) return;
 
@@ -506,8 +630,15 @@
     openNewTabEl.href = file.name;
     viewerEl.src = file.name;
 
-    if (updateHash && location.hash !== "#" + encodeURIComponent(file.name)) {
-      history.replaceState(null, "", "#" + encodeURIComponent(file.name));
+    if (updateHash) {
+      const targetHash = "#" + encodeURIComponent(file.name);
+      if (location.hash !== targetHash) {
+        try {
+          history.replaceState(null, "", targetHash);
+        } catch (_) {
+          // บางเบราว์เซอร์บนมือถือไม่อนุญาต replaceState เมื่อเปิดแบบไฟล์ local
+        }
+      }
     }
 
     renderList();
@@ -515,6 +646,10 @@
     const activeEl = fileListEl.querySelector(".file-item.active");
     if (activeEl) {
       activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    if (autoCloseMobile && isMobile()) {
+      closeSidebar();
     }
   }
 
@@ -529,8 +664,15 @@
     renderList();
   });
 
-  toggleSidebarEl.addEventListener("click", () => {
-    sidebarEl.classList.toggle("collapsed");
+  toggleSidebarEl.addEventListener("click", toggleSidebar);
+  closeSidebarEl.addEventListener("click", closeSidebar);
+  backdropEl.addEventListener("click", closeSidebar);
+
+  mobileMedia.addEventListener("change", () => {
+    if (!isMobile()) {
+      sidebarEl.classList.remove("open");
+      backdropEl.classList.remove("show");
+    }
   });
 
   prevBtnEl.addEventListener("click", () => {
