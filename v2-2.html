@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เปรียบเทียบแบบบ้านชั้นเดียว 8 × 8.5 ม. (69.2 ตร.ม.)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--pri:#2f5d50;--pri2:#3f7f6c;--bg:#f5f3ee;--card:#fff;--line:#e2ddd3;--txt:#2b2b2b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Sarabun',Tahoma,sans-serif;background:var(--bg);color:var(--txt)}
+  header{background:linear-gradient(120deg,#2f5d50,#4b8a74);color:#fff;padding:18px 28px}
+  header h1{margin:0 0 8px;font-size:24px}
+  .chips span{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 12px;margin:3px 6px 3px 0;font-size:14px}
+  nav.main{display:flex;gap:4px;background:#24483e;padding:0 20px;position:sticky;top:0;z-index:10}
+  nav.main button{background:none;border:none;color:#cfe3db;font:inherit;font-size:16px;padding:12px 20px;cursor:pointer;border-bottom:3px solid transparent}
+  nav.main button.on{color:#fff;border-bottom-color:#ffcf6e;font-weight:700}
+  section{display:none;padding:20px 26px}
+  section.on{display:block}
+  .sub{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+  .sub button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer}
+  .sub button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+  .card{background:var(--card);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:16px}
+  table.cmp{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+  table.cmp thead th{background:var(--pri);color:#fff;font-size:16px}
+  table.cmp tbody th{background:#f0ede6;text-align:left;width:150px;white-space:nowrap}
+  table.cmp td.best{background:#fff7e0}
+  .stars{color:#e0a100;letter-spacing:1px}
+  ul{margin:0;padding-left:18px}
+  .grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px}
+  @media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+  .plan-svg svg{width:100%;height:auto;max-height:78vh}
+  table.sch{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.sch td,table.sch th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+  table.sch td:last-child,table.sch th:last-child{text-align:right}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;border:1px solid #bbb;vertical-align:-1px}
+  #v3d{position:relative;width:100%;height:72vh;border-radius:12px;overflow:hidden;background:#cfe6f5}
+  #v3dmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#555}
+  .hint{font-size:13px;color:#666}
+  .note{background:#eef6f2;border-left:4px solid var(--pri2);padding:10px 14px;border-radius:6px;margin-top:14px;font-size:14.5px}
+  .rec{background:#fff7e0;border-left:4px solid #e0a100}
+  label.ck{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+  .thumb svg{width:190px;height:auto}
+  table.bud td{text-align:right;white-space:nowrap}
+  table.bud td.l{text-align:left;white-space:normal}
+  table.bud input{width:80px;text-align:right;font:inherit;background:#fff8d6;border:1px solid #e6c94f;border-radius:4px;padding:2px 4px}
+  table.bud tr.sub td{background:#f7f5f0;font-weight:600}
+  table.bud tr.tot td{background:#2f5d50;color:#fff;font-weight:700;font-size:16px}
+  table.bud td.cheap{background:#e3f4e1!important;color:#1d5e2a!important}
+  table.bud .q{color:#888;font-size:12.5px}
+  .bar{height:26px;border-radius:5px;background:linear-gradient(90deg,#4b8a74,#7bb59f);color:#fff;display:flex;align-items:center;padding-left:8px;font-size:14px;white-space:nowrap}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header>
+  <h1>เปรียบเทียบแบบบ้านชั้นเดียว 4 แบบ — ตัวบ้าน 8.00 × 8.50 ม.</h1>
+  <div class="chips">
+    <span>พื้นที่รวม 69.2 ตร.ม. (68.0 + ส่วนยื่นห้องน้ำ 1.2)</span>
+    <span>ห้องน้ำยื่นออก 0.80 ม. (ตำแหน่งชักโครก)</span>
+    <span>ยกพื้นสูง +0.55 ม. (50–60 ซม.)</span>
+    <span>บ้านชั้นเดียว</span><span>ไม่มีครัว</span><span>ไม่มีระเบียงหน้าบ้าน</span>
+  </div>
+</header>
+<nav class="main">
+  <button data-tab="cmp" class="on">📊 ตารางเปรียบเทียบ</button>
+  <button data-tab="p2d">📐 แปลน 2D</button>
+  <button data-tab="p3d">🏠 ภาพ 3D</button>
+</nav>
+
+<section id="cmp" class="on">
+  <div class="card" style="overflow-x:auto">
+    <table class="cmp" id="cmpTable"></table>
+  </div>
+  <div class="note rec" id="recBox"></div>
+  <div class="card" style="margin-top:16px;overflow-x:auto">
+    <h2 style="margin:0 0 4px">💰 ประมาณการงบประมาณก่อสร้าง (แยกรายการ)</h2>
+    <p class="hint" style="margin:0 0 10px">ปริมาณงานคำนวณอัตโนมัติจากแปลนแต่ละแบบ (ความยาวผนัง พื้นที่ ประตู หน้าต่าง ฯลฯ) •
+      <b>แก้ไขราคาต่อหน่วยในช่องสีเหลืองได้</b> แล้วยอดรวมจะคำนวณใหม่ทันที • ราคาต่อหน่วยรวมค่าวัสดุและค่าแรง (ราคาประมาณการตลาดปี 2569)</p>
+    <table class="cmp bud" id="budTable"></table>
+    <div id="budChart" style="margin-top:14px"></div>
+  </div>
+  <div class="note">
+    <b>ข้อมูลร่วมทุกแบบ:</b> ขนาดวัดจากศูนย์กลางผนัง • ห้องน้ำ 1.5 × 3.8 ม. (5.7 ตร.ม.) โดยส่วนที่ยื่นออกนอกตัวบ้าน 0.80 × 1.50 ม. เป็นที่วางชักโครก ตามด้วยอ่างล้างหน้าและโซนอาบน้ำในตัวบ้าน •
+    ยกพื้น +0.55 ม. ทำบันได 3 ขั้น (ลูกตั้ง ~18 ซม. ลูกนอน 30 ซม.) ทุกประตูภายนอก • ใต้พื้นยกช่วยกันความชื้น/น้ำท่วม และเดินท่อประปา-ท่อน้ำทิ้งได้สะดวก •
+    ส่วนยื่นห้องน้ำ 0.80 ม. ควรมีเสา/คานรับเอง (หรือคานยื่น) และพื้นห้องน้ำลดระดับ 5–10 ซม.<br>
+    <b>งบประมาณ:</b> ดูตาราง “ประมาณการงบประมาณก่อสร้าง” ด้านบน (ยังไม่รวมค่าถมดิน รั้ว งานภูมิทัศน์ เฟอร์นิเจอร์ เครื่องใช้ไฟฟ้า และค่าขออนุญาต/ค่าออกแบบ) — ราคาจริงขึ้นกับพื้นที่ ชนิดดิน และวัสดุที่เลือก ควรให้ผู้รับเหมาถอดแบบเสนอราคาอีกครั้ง
+  </div>
+</section>
+
+<section id="p2d">
+  <div class="sub" id="sub2d"></div>
+  <div class="grid2">
+    <div class="card plan-svg" id="svgBox"></div>
+    <div class="card" id="infoBox"></div>
+  </div>
+</section>
+
+<section id="p3d">
+  <div class="sub" id="sub3d"></div>
+  <div class="sub">
+    <label class="ck"><input type="checkbox" id="ckRoof" checked> แสดงหลังคา</label>
+    <label class="ck">ทิศหลังคา:
+      <select id="selRoof">
+        <option value="front" selected>หน้าจั่วหันออกด้านหน้า (สันหลังคาวิ่งหน้า-หลัง)</option>
+        <option value="side">หน้าจั่วหันออกด้านข้าง (สันหลังคาวิ่งซ้าย-ขวา)</option>
+      </select></label>
+    <label class="ck"><input type="checkbox" id="ckLabel" checked> แสดงชื่อห้อง</label>
+    <label class="ck"><input type="checkbox" id="ckFurn" checked> แสดงเฟอร์นิเจอร์</label>
+    <label class="ck"><input type="checkbox" id="ckDeco" checked> สภาพแวดล้อมจริง</label>
+    <button id="btnRoad">มุมมองจากถนน (ตามรูป)</button>
+    <button id="btnPersp">มุมมองใกล้บ้าน</button>
+    <button id="btnInt">มุมมองภายใน</button>
+    <button id="btnTop">มุมมองด้านบน (ผังแปลง)</button>
+    <span class="hint">🖱️ ลากซ้าย = หมุน • ลากขวา = เลื่อน • ล้อเมาส์ = ซูม</span>
+  </div>
+  <div id="v3d"><div id="v3dmsg">กำลังโหลดโมเดล 3D… (ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลด Three.js)</div></div>
+</section>
+
+<script>
+/* ===================== DATA ===================== */
+const TYPES={
+  bed :{c2:'#fbeed3',c3:'#c49a6c',lbl:'ห้องนอน'},
+  bath:{c2:'#d6ecf5',c3:'#a9cfdf',lbl:'ห้องน้ำ'},
+  liv :{c2:'#e5f1da',c3:'#d8c4a0',lbl:'นั่งเล่น'},
+  hall:{c2:'#f0ece4',c3:'#cbbfa9',lbl:'โถง/ทางเดิน'}
+};
+function W(x1,y1,x2,y2,ext,ops){return {x1,y1,x2,y2,ext:!!ext,ops:ops||[]}}
+const D=(p,w,s,h=0)=>({p,w,t:'d',s,h}), Sd=(p,w,s)=>({p,w,t:'sd',s}), Wn=(p,w)=>({p,w,t:'w'}), Cl=(p,w)=>({p,w,t:'cl'});
+function bathFx(y0){return [
+  {t:'toilet',x:-0.75,y:y0+0.525,w:0.7,h:0.45},
+  {t:'sink',x:0.15,y:y0+0.05,w:0.6,h:0.4},
+  {t:'shower',x:1.0,y:y0+0.05,w:1.0,h:1.4}]}
+
+const PLANS=[
+{ id:1, name:'แบบที่ 1', title:'ทางเดินกลาง แยกโซนนอน',
+  rooms:[
+    {n:'ห้องน้ำ',t:'bath',x:-0.8,y:0,w:3.8,h:1.5},
+    {n:'โถงหลัง/ซักล้าง',t:'hall',x:3,y:0,w:5,h:1.5},
+    {n:'ห้องนอน 1',t:'bed',x:0,y:1.5,w:3.5,h:4},
+    {n:'ทางเดิน',t:'hall',x:3.5,y:1.5,w:1.5,h:4},
+    {n:'ห้องนอน 2',t:'bed',x:5,y:1.5,w:3,h:4},
+    {n:'ห้องนั่งเล่น',t:'liv',x:0,y:5.5,w:8,h:3}],
+  walls:[
+    W(-0.8,0,0,0,1), W(0,0,8,0,1,[Wn(1.5,0.6),Wn(5.5,1.2)]),
+    W(-0.8,0,-0.8,1.5,1,[Wn(0.75,0.5)]),
+    W(-0.8,1.5,0,1.5,1),
+    W(0,1.5,0,8.5,1,[Wn(2,1.2),Wn(5.5,1.5)]),
+    W(0,8.5,8,8.5,1,[Wn(2,2),Sd(5.6,2.4,-1)]),
+    W(8,0,8,8.5,1,[D(0.75,0.9,1),Wn(3.5,1.2),Wn(7,1.5)]),
+    W(3,0,3,1.5,0,[D(0.75,0.7,1)]),
+    W(0,1.5,3.5,1.5,0), W(5,1.5,8,1.5,0),
+    W(3.5,1.5,3.5,5.5,0,[D(0.6,0.8,1)]),
+    W(5,1.5,5,5.5,0,[D(0.6,0.8,-1)]),
+    W(0,5.5,3.5,5.5,0), W(5,5.5,8,5.5,0)],
+  furn:[...bathFx(0),
+    {t:'bed',x:0.05,y:2.8,w:2.0,h:1.6},{t:'ward',x:0.2,y:4.85,w:2.0,h:0.6},
+    {t:'bed',x:5.95,y:2.8,w:2.0,h:1.6},{t:'ward',x:5.9,y:4.85,w:2.0,h:0.6},
+    {t:'sofa',x:0.1,y:6.0,w:0.8,h:2.0},{t:'table',x:1.3,y:6.5,w:0.5,h:1.0},
+    {t:'dining',x:5.8,y:6.3,w:1.2,h:0.8},{t:'washer',x:4.0,y:0.1,w:0.6,h:0.6}],
+  info:{concept:'ทางเดินกลางกว้าง 1.5 ม. แบ่งห้องนอนซ้าย-ขวา ห้องนั่งเล่นเต็มแนวหน้าบ้าน ห้องน้ำและโถงซักล้างอยู่หลังบ้าน (ตามภาพที่ 1)',
+    living:'24.0 ตร.ม. (3 × 8 ม.)', circ:'13.5 ตร.ม. (ทางเดิน 6.0 + โถงหลัง 7.5) ≈ 19.5%', doors:'ประตูหน้า 1 + ประตูหลัง 1',
+    sc:{privacy:5,eff:3,light:4,bath:4,living:3},
+    pros:['ห้องนอนแยกจากส่วนนั่งเล่นชัดเจน เป็นส่วนตัวที่สุด','เสียงจากห้องนั่งเล่นไม่รบกวนห้องนอน','มีโถงหลังบ้านไว้ซักล้าง/ตากผ้า/เก็บของ'],
+    cons:['เสียพื้นที่ทางเดิน+โถงมากที่สุด (13.5 ตร.ม.)','ห้องนอน 2 เล็กกว่า (12 ตร.ม.)','ห้องนั่งเล่นค่อนข้างแคบ (ลึก 3 ม.)','ผนังภายในมากที่สุด ค่าก่อสร้างสูงขึ้นเล็กน้อย'],
+    fit:'ครอบครัวที่ต้องการความเป็นส่วนตัวสูง / ผู้สูงอายุที่ต้องการห้องนอนเงียบ'}},
+{ id:2, name:'แบบที่ 2', title:'ห้องนอนคู่ด้านหลัง โถงเปิดโล่ง',
+  rooms:[
+    {n:'ห้องนอน 1',t:'bed',x:0,y:0,w:4,h:3.5},
+    {n:'ห้องนอน 2',t:'bed',x:4,y:0,w:4,h:3.5},
+    {n:'ห้องน้ำ',t:'bath',x:-0.8,y:3.5,w:3.8,h:1.5},
+    {n:'โถงกลาง',t:'hall',x:3,y:3.5,w:5,h:1.5},
+    {n:'ห้องนั่งเล่น',t:'liv',x:0,y:5,w:8,h:3.5}],
+  walls:[
+    W(0,0,8,0,1,[Wn(2,1.2),Wn(6,1.2)]),
+    W(0,0,0,3.5,1,[Wn(1.75,1.2)]),
+    W(-0.8,3.5,0,3.5,1),
+    W(-0.8,3.5,-0.8,5,1,[Wn(0.75,0.5)]),
+    W(-0.8,5,0,5,1),
+    W(0,5,0,8.5,1,[Wn(1.75,1.5)]),
+    W(0,8.5,8,8.5,1,[Wn(2,2),Sd(5.6,2.4,-1)]),
+    W(8,0,8,8.5,1,[Wn(1.75,1.2),D(4.25,0.9,1),Wn(6.75,1.5)]),
+    W(4,0,4,3.5,0),
+    W(0,3.5,8,3.5,0,[D(3.45,0.8,-1),D(4.55,0.8,-1)]),
+    W(3,3.5,3,5,0,[D(0.75,0.7,1)]),
+    W(0,5,3,5,0)],
+  furn:[...bathFx(3.5),
+    {t:'bed',x:1.2,y:0.05,w:1.6,h:2.0},{t:'ward',x:0.1,y:2.85,w:1.8,h:0.6},
+    {t:'bed',x:5.2,y:0.05,w:1.6,h:2.0},{t:'ward',x:6.0,y:2.85,w:1.8,h:0.6},
+    {t:'sofa',x:0.1,y:5.8,w:0.8,h:2.0},{t:'table',x:1.3,y:6.3,w:0.5,h:1.0},
+    {t:'dining',x:5.6,y:6.0,w:1.2,h:0.8},{t:'washer',x:6.5,y:3.6,w:0.6,h:0.6}],
+  info:{concept:'ห้องนอนขนาดเท่ากัน 2 ห้องเรียงกันด้านหลัง ห้องน้ำอยู่กลางบ้าน โถงกลางเปิดโล่งต่อเนื่องกับห้องนั่งเล่น (ตามภาพที่ 2)',
+    living:'28.0 ตร.ม. (3.5 × 8) + โถง 7.5 = 35.5 ตร.ม. เปิดโล่ง', circ:'7.5 ตร.ม. (โถงใช้งานร่วมกับนั่งเล่น)', doors:'ประตูหน้า 1 + ประตูข้าง 1',
+    sc:{privacy:4,eff:5,light:5,bath:5,living:4},
+    pros:['ห้องนอนเท่ากัน 14 ตร.ม. ทั้งสองห้อง','ไม่มีทางเดินเสียเปล่า พื้นที่ส่วนกลางกว้าง','ห้องนอนได้หน้าต่าง 2 ด้าน ระบายอากาศดี','ห้องน้ำอยู่ใกล้ทั้งห้องนอนและนั่งเล่น'],
+    cons:['ประตูห้องนอน 2 บานอยู่ชิดกัน','ประตูห้องน้ำมองเห็นได้จากห้องนั่งเล่น','ไม่มีโถงหลังบ้านแยกสำหรับซักล้าง'],
+    fit:'ครอบครัวเล็ก 2–4 คน ที่อยากได้ห้องนอนเท่ากันและส่วนกลางกว้าง'}},
+{ id:3, name:'แบบที่ 3', title:'8×9 ม. ห้องน้ำในตัวบ้าน นั่งเล่นตัว L',
+  rooms:[
+    {n:'ห้องน้ำ',t:'bath',x:0,y:0,w:3,h:2},
+    {n:'โถงหลัง',t:'hall',x:3,y:0,w:5,h:2},
+    {n:'ห้องนอน 1',t:'bed',x:0,y:2,w:4,h:3.5},
+    {n:'ห้องนอน 2',t:'bed',x:0,y:5.5,w:4,h:3.5},
+    {n:'ห้องนั่งเล่น',t:'liv',x:4,y:2,w:4,h:7}],
+  walls:[
+    W(0,0,8,0,1,[Cl(1.5,1.0),Wn(5.5,1.2)]),
+    W(0,0,0,9,1,[Wn(3.75,1.2),Wn(7.25,1.2)]),
+    W(0,9,8,9,1,[Wn(2,1.2),Sd(6.0,2.4,-1)]),
+    W(8,0,8,9,1,[D(0.65,0.9,1,0),Wn(4.0,1.5),Wn(7.0,1.5)]),
+    W(3,0,3,2,0,[D(1.45,0.7,1,1)]),
+    W(0,2,4,2,0),
+    W(4,2,4,9,0,[D(0.6,0.8,1,0),D(6.4,0.8,1,1)]),
+    W(0,5.5,4,5.5,0)],
+  furn:[
+    {t:'shower',x:0.05,y:0.05,w:1.0,h:1.9},
+    {t:'toilet',x:1.38,y:0.05,w:0.45,h:0.70,dir:'s'},
+    {t:'sink',x:2.15,y:0.05,w:0.65,h:0.42},
+    {t:'bed',x:0.05,y:2.95,w:2.0,h:1.6},{t:'ward',x:0.2,y:2.1,w:1.8,h:0.6},
+    {t:'bed',x:0.05,y:6.5,w:2.0,h:1.6},{t:'ward',x:0.2,y:8.35,w:1.8,h:0.6},
+    {t:'sofa',x:7.1,y:5.0,w:0.8,h:2.0},{t:'table',x:6.2,y:5.5,w:0.5,h:1.0},
+    {t:'dining',x:4.8,y:2.8,w:1.2,h:0.8},{t:'washer',x:3.3,y:0.1,w:0.6,h:0.6}],
+  info:{concept:'ปรับขนาดเป็น 8 × 9 ม. (72 ตร.ม.) ทรงสี่เหลี่ยมผืนผ้าเรียบ ไม่มีส่วนยื่นห้องน้ำ ห้องน้ำกว้างขึ้นเป็น 2 × 3 ม. (อาบน้ำ-ชักโครก-อ่างล้างหน้าเรียงผนังหลัง) โถงหลังกว้าง 2 ม. เชื่อมห้องนั่งเล่นตัว L',
+    living:'28.0 ตร.ม. (4 × 7) + โถงหลัง 10.0 = 38.0 ตร.ม. รูปตัว L', circ:'10.0 ตร.ม. (โถงหลัง 2 × 5 ต่อเนื่องนั่งเล่น)', doors:'ประตูบานเลื่อนหน้า 1 + ประตูหลัง 1',
+    sc:{privacy:3,eff:5,light:4,bath:4,living:5},
+    pros:['ไม่มีส่วนยื่นห้องน้ำ โครงสร้างและหลังคาเรียบง่าย ไม่ต้องทำหลังคาเพิง/ตอม่อเพิ่ม','ห้องน้ำกว้าง 2 × 3 ม. (6 ตร.ม.) แยกโซนอาบน้ำ-ชักโครก-อ่างล้างหน้าได้ลงตัว','ห้องนั่งเล่น+โถงหลังกว้างที่สุด (38 ตร.ม.) และห้องนอนเท่ากัน 14 ตร.ม.'],
+    cons:['ประตูห้องนอนเปิดเข้าห้องนั่งเล่นโดยตรง ความเป็นส่วนตัวน้อยกว่า','ห้องนอน 2 อยู่ไกลห้องน้ำ ต้องเดินผ่านนั่งเล่น','พื้นที่รวมเพิ่มเป็น 72 ตร.ม. (มากกว่าแบบอื่น 2.8 ตร.ม.)'],
+    fit:'ผู้ที่ต้องการโครงสร้างเรียบง่ายไม่มีส่วนยื่น ห้องน้ำกว้าง และเน้นพื้นที่นั่งเล่นใหญ่'}},
+{ id:4, name:'แบบที่ 4', title:'ห้องน้ำกลาง ห้องนอนประกบ',
+  rooms:[
+    {n:'ห้องนอน 1',t:'bed',x:0,y:0,w:4,h:3.5},
+    {n:'ห้องน้ำ',t:'bath',x:-0.8,y:3.5,w:3.8,h:1.5},
+    {n:'ห้องนอน 2',t:'bed',x:0,y:5,w:4,h:3.5},
+    {n:'มุมทำงาน/ทานข้าว',t:'liv',x:4,y:0,w:4,h:3.5},
+    {n:'โถงกลาง',t:'hall',x:3,y:3.5,w:5,h:1.5},
+    {n:'ห้องนั่งเล่น',t:'liv',x:4,y:5,w:4,h:3.5}],
+  walls:[
+    W(0,0,8,0,1,[Wn(2,1.2),Wn(6,1.5)]),
+    W(0,0,0,3.5,1,[Wn(1.75,1.2)]),
+    W(-0.8,3.5,0,3.5,1),
+    W(-0.8,3.5,-0.8,5,1,[Wn(0.75,0.5)]),
+    W(-0.8,5,0,5,1),
+    W(0,5,0,8.5,1,[Wn(1.75,1.2)]),
+    W(0,8.5,8,8.5,1,[Wn(2,1.2),Sd(6.0,2.4,-1)]),
+    W(8,0,8,8.5,1,[D(0.9,0.9,1),Wn(4.25,1.5),Wn(7,1.2)]),
+    W(0,3.5,4,3.5,0,[D(3.5,0.8,-1)]),
+    W(4,0,4,3.5,0),
+    W(3,3.5,3,5,0,[D(0.75,0.7,1)]),
+    W(0,5,4,5,0,[D(3.5,0.8,1)]),
+    W(4,5,4,8.5,0)],
+  furn:[...bathFx(3.5),
+    {t:'bed',x:1.2,y:0.05,w:1.6,h:2.0},{t:'ward',x:0.05,y:0.8,w:0.6,h:1.8},
+    {t:'bed',x:1.2,y:6.45,w:1.6,h:2.0},{t:'ward',x:0.05,y:5.6,w:0.6,h:1.8},
+    {t:'sofa',x:7.1,y:5.6,w:0.8,h:2.0},{t:'table',x:6.2,y:6.1,w:0.5,h:1.0},
+    {t:'dining',x:5.0,y:1.2,w:1.2,h:0.8},{t:'washer',x:4.2,y:0.1,w:0.6,h:0.6}],
+  info:{concept:'ห้องนอน 2 ห้องประกบห้องน้ำที่อยู่กึ่งกลางด้านซ้าย ฝั่งขวาเป็นพื้นที่ส่วนกลางยาวตลอดแนวลึก 8.5 ม. แบ่งเป็นมุมทำงาน/ทานข้าว และนั่งเล่น (ตามภาพที่ 4)',
+    living:'28.0 ตร.ม. (2 โซน 4 × 3.5) + โถง 7.5 = 35.5 ตร.ม.', circ:'โถงกลาง 7.5 ตร.ม. (ใช้ร่วมกับนั่งเล่น)', doors:'ประตูหน้า 1 + ประตูข้าง 1',
+    sc:{privacy:4,eff:5,light:5,bath:5,living:5},
+    pros:['ห้องน้ำอยู่กลาง เดินจากห้องนอนทั้งสองได้ใกล้เท่ากัน','ประตูห้องนอนหันเข้าโถงเล็กหน้าห้องน้ำ เป็นส่วนตัวพอสมควร','ส่วนกลางได้แสงจาก 3 ด้าน แบ่งโซนใช้งานได้ 2 โซน','ห้องนอนเท่ากัน 14 ตร.ม.'],
+    cons:['ห้องนอนแต่ละห้องมีหน้าต่าง 2 ด้าน แต่ด้านหนึ่งต้องจัดเตียงหลบ','ไม่มีโถงหลังบ้านแยกสำหรับซักล้าง (ใช้มุมโถงแทน)'],
+    fit:'ครอบครัว 2–4 คน ต้องการสมดุลระหว่างความเป็นส่วนตัวและพื้นที่ส่วนกลาง'}}
+];
+window.PLANS=PLANS; window.TYPES=TYPES;
+
+/* ===================== GEOMETRY HELPERS ===================== */
+function wallInfo(wl){
+  const L=Math.hypot(wl.x2-wl.x1,wl.y2-wl.y1), dx=(wl.x2-wl.x1)/L, dy=(wl.y2-wl.y1)/L;
+  const t=wl.ext?0.15:0.10, nx=-dy, ny=dx;
+  const ops=[...wl.ops].sort((a,b)=>a.p-b.p); const list=[]; let cur=-t/2;
+  for(const op of ops){const a=op.p-op.w/2,b=op.p+op.w/2; if(a>cur) list.push({k:'s',a:cur,b:a}); list.push({k:op.t,a,b,op}); cur=b;}
+  list.push({k:'s',a:cur,b:L+t/2});
+  const P=u=>[wl.x1+dx*u, wl.y1+dy*u];
+  return {L,dx,dy,nx,ny,t,list,P};
+}
+window.wallInfo=wallInfo;
+const f1=v=>v.toFixed(1), f2=v=>v.toFixed(2);
+
+/* ===================== 2D SVG ===================== */
+const FURN2D={bed:['#ffffff','เตียง 5 ฟุต'],ward:['#d9b98f','ตู้'],sofa:['#b8cde0','โซฟา'],table:['#c9a27a',''],dining:['#c9a27a','โต๊ะ'],washer:['#ffffff','ซักผ้า'],sink:['#ffffff','อ่าง'],toilet:['#ffffff',''],shower:['none','อาบน้ำ']};
+function svgPlan(p,opt={}){
+  const furn=opt.furn!==false, dims=opt.dims!==false, labels=opt.labels!==false;
+  const H=Math.max(...p.rooms.map(r=>r.y+r.h)), hasProj=p.rooms.some(r=>r.x<0);
+  const vh=dims?H+3.6:H+2.9;
+  const o=[]; const S=(s)=>o.push(s);
+  S(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.3 -1.7 11.6 ${vh.toFixed(1)}" font-family="Sarabun,Tahoma,sans-serif">`);
+  S(`<rect x="-2.3" y="-1.7" width="11.6" height="${vh.toFixed(1)}" fill="#fff"/>`);
+  // rooms
+  for(const r of p.rooms) S(`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${TYPES[r.t].c2}"/>`);
+  // furniture
+  if(furn) for(const f of p.furn){
+    const [c,l]=FURN2D[f.t];
+    if(f.t==='toilet'){
+      if(f.dir==='s') S(`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="0.2" fill="#fff" stroke="#777" stroke-width="0.015"/><ellipse cx="${f.x+f.w/2}" cy="${f.y+0.2+0.25}" rx="${f.w/2-0.03}" ry="0.25" fill="#fff" stroke="#777" stroke-width="0.015"/>`);
+      else S(`<rect x="${f.x}" y="${f.y}" width="0.2" height="${f.h}" fill="#fff" stroke="#777" stroke-width="0.015"/><ellipse cx="${f.x+0.2+0.25}" cy="${f.y+f.h/2}" rx="0.25" ry="${f.h/2-0.03}" fill="#fff" stroke="#777" stroke-width="0.015"/>`);
+      continue;
+    }
+    if(f.t==='shower'){S(`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="none" stroke="#5a9bbd" stroke-width="0.02" stroke-dasharray="0.08 0.05"/><circle cx="${f.x+f.w/2}" cy="${f.y+f.h/2}" r="0.06" fill="none" stroke="#5a9bbd" stroke-width="0.015"/>`);continue;}
+    S(`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="0.04" fill="${c}" stroke="#8a7f70" stroke-width="0.015"/>`);
+    if(f.t==='bed'){ // pillows on head side (against wall)
+      const vert=f.h>f.w; if(vert){S(`<rect x="${f.x+0.1}" y="${f.y+0.08}" width="${f.w-0.2}" height="0.3" rx="0.05" fill="#eee" stroke="#aaa" stroke-width="0.01"/>`);}
+      else{const hx=f.x<4&&f.x<1?f.x+0.08:f.x+f.w-0.38; S(`<rect x="${hx}" y="${f.y+0.1}" width="0.3" height="${f.h-0.2}" rx="0.05" fill="#eee" stroke="#aaa" stroke-width="0.01"/>`);}
+    }
+    if(l) S(`<text x="${f.x+f.w/2}" y="${f.y+f.h/2+0.05}" font-size="0.14" text-anchor="middle" fill="#6b6155">${l}</text>`);
+  }
+  // walls
+  for(const wl of p.walls){
+    const I=wallInfo(wl);
+    for(const seg of I.list){
+      const [ax,ay]=I.P(seg.a),[bx,by]=I.P(seg.b);
+      if(seg.k==='s') S(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#333" stroke-width="${I.t}"/>`);
+      else if(seg.k==='w'){
+        const h=I.t/2;
+        S(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#fff" stroke-width="${I.t}"/>`);
+        for(const k of [-h,0,h]) S(`<line x1="${ax+I.nx*k}" y1="${ay+I.ny*k}" x2="${bx+I.nx*k}" y2="${by+I.ny*k}" stroke="#2f7fc1" stroke-width="0.02"/>`);
+      } else if(seg.k==='cl'){
+        // High clerestory transom light slot (dashed light blue)
+        S(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#333" stroke-width="${I.t}"/>`);
+        S(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#7ec4eb" stroke-width="0.055" stroke-dasharray="0.12 0.06"/>`);
+      } else if(seg.k==='sd'){
+        const op=seg.op, ux=I.nx*op.s, uy=I.ny*op.s, h=I.t/2;
+        const p1=I.P(seg.a+op.w*0.25), p2=I.P(seg.a+op.w*0.5), p3=I.P(seg.a+op.w*0.75);
+        S(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#fff" stroke-width="${I.t}"/>`);
+        // outer frame tracks
+        for(const k of [-h,h]) S(`<line x1="${ax+I.nx*k}" y1="${ay+I.ny*k}" x2="${bx+I.nx*k}" y2="${by+I.ny*k}" stroke="#262a2e" stroke-width="0.022"/>`);
+        // 2 fixed side panels (outer track) + 2 center sliding glass panels (inner track)
+        const off1=0.03, off2=-0.03;
+        S(`<line x1="${ax+I.nx*off1}" y1="${ay+I.ny*off1}" x2="${p1[0]+I.nx*off1}" y2="${p1[1]+I.ny*off1}" stroke="#2f7fc1" stroke-width="0.035"/>`);
+        S(`<line x1="${p3[0]+I.nx*off1}" y1="${p3[1]+I.ny*off1}" x2="${bx+I.nx*off1}" y2="${by+I.ny*off1}" stroke="#2f7fc1" stroke-width="0.035"/>`);
+        S(`<line x1="${p1[0]+I.nx*off2}" y1="${p1[1]+I.ny*off2}" x2="${p2[0]-I.dx*0.04+I.nx*off2}" y2="${p2[1]-I.dy*0.04+I.ny*off2}" stroke="#1a5c96" stroke-width="0.042"/>`);
+        S(`<line x1="${p2[0]+I.dx*0.04+I.nx*off2}" y1="${p2[1]+I.dy*0.04+I.ny*off2}" x2="${p3[0]+I.nx*off2}" y2="${p3[1]+I.ny*off2}" stroke="#1a5c96" stroke-width="0.042"/>`);
+        // outward slide arrows
+        S(`<text x="${p2[0]-I.dx*0.35+ux*0.22}" y="${p2[1]-I.dy*0.35+uy*0.22}" font-size="0.18" text-anchor="middle" fill="#1a5c96">←</text>`);
+        S(`<text x="${p2[0]+I.dx*0.35+ux*0.22}" y="${p2[1]+I.dy*0.35+uy*0.22}" font-size="0.18" text-anchor="middle" fill="#1a5c96">→</text>`);
+        if(wl.ext){ // steps outward
+          const ox=-ux, oy=-uy, c=I.P(op.p), hw=op.w/2+0.15;
+          for(let i=0;i<3;i++){
+            const d0=I.t/2+i*0.3, d1=d0+0.3;
+            const pts=[[-hw,d0],[hw,d0],[hw,d1],[-hw,d1]].map(([a,b])=>`${c[0]+I.dx*a+ox*b},${c[1]+I.dy*a+oy*b}`).join(' ');
+            S(`<polygon points="${pts}" fill="#e8e4dc" stroke="#888" stroke-width="0.015"/>`);
+          }
+        }
+      } else {
+        const op=seg.op, ux=I.nx*op.s, uy=I.ny*op.s;
+        const [hx,hy]=op.h?[bx,by]:[ax,ay], [lx,ly]=op.h?[ax,ay]:[bx,by];
+        const ex=hx+ux*op.w, ey=hy+uy*op.w;
+        const cross=(ex-hx)*(ly-hy)-(ey-hy)*(lx-hx);
+        const sweep=cross>0?1:0;
+        S(`<path d="M${ex} ${ey} A${op.w} ${op.w} 0 0 ${sweep} ${lx} ${ly}" fill="none" stroke="#999" stroke-width="0.015" stroke-dasharray="0.05 0.04"/>`);
+        S(`<line x1="${hx}" y1="${hy}" x2="${ex}" y2="${ey}" stroke="#8b4a1c" stroke-width="0.045"/>`);
+        if(wl.ext){ // steps outward
+          const ox=-ux, oy=-uy, c=I.P(op.p), hw=op.w/2+0.15;
+          for(let i=0;i<3;i++){
+            const d0=I.t/2+i*0.3, d1=d0+0.3;
+            const pts=[[-hw,d0],[hw,d0],[hw,d1],[-hw,d1]].map(([a,b])=>`${c[0]+I.dx*a+ox*b},${c[1]+I.dy*a+oy*b}`).join(' ');
+            S(`<polygon points="${pts}" fill="#e8e4dc" stroke="#888" stroke-width="0.015"/>`);
+          }
+        }
+      }
+    }
+  }
+  // labels
+  if(labels) for(const r of p.rooms){
+    const cx=r.x+r.w/2, cy=r.y+r.h/2, fs=r.w<2?0.2:0.26;
+    const dimTxt=`${f1(r.w)} × ${f1(r.h)} ม.`;
+    let ly=cy; if(r.t==='bath') ly=r.y+r.h/2;
+    S(`<g text-anchor="middle"><text x="${cx}" y="${ly-0.08}" font-size="${fs}" font-weight="700" fill="#2b2b2b" paint-order="stroke" stroke="${TYPES[r.t].c2}" stroke-width="0.06">${r.n}</text>`+
+      `<text x="${cx}" y="${ly+fs+0.02}" font-size="${fs*0.78}" fill="#555" paint-order="stroke" stroke="${TYPES[r.t].c2}" stroke-width="0.05">${dimTxt}</text>`+
+      `<text x="${cx}" y="${ly+fs*1.9+0.04}" font-size="${fs*0.78}" fill="#2f5d50" paint-order="stroke" stroke="${TYPES[r.t].c2}" stroke-width="0.05">${f1(r.w*r.h)} ตร.ม.</text></g>`);
+  }
+  if(dims){
+    const dimH=(x1,x2,y,t)=>S(`<g stroke="#c0392b" stroke-width="0.015"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y-0.12}" x2="${x1}" y2="${y+0.12}"/><line x1="${x2}" y1="${y-0.12}" x2="${x2}" y2="${y+0.12}"/></g><text x="${(x1+x2)/2}" y="${y-0.08}" font-size="0.22" text-anchor="middle" fill="#c0392b">${t}</text>`);
+    const dimV=(y1,y2,x,t)=>S(`<g stroke="#c0392b" stroke-width="0.015"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><line x1="${x-0.12}" y1="${y1}" x2="${x+0.12}" y2="${y1}"/><line x1="${x-0.12}" y1="${y2}" x2="${x+0.12}" y2="${y2}"/></g><text x="${x-0.1}" y="${(y1+y2)/2}" font-size="0.22" text-anchor="middle" fill="#c0392b" transform="rotate(-90 ${x-0.1} ${(y1+y2)/2})">${t}</text>`);
+    dimH(0,8,-1.05,'8.00 ม.');
+    const b=p.rooms.find(r=>r.t==='bath');
+    if(hasProj) dimH(-0.8,0,-0.5,'0.80');
+    dimV(0,H,-1.75,`${f2(H)} ม.`);
+    dimV(b.y,b.y+b.h,-1.15,f2(b.h));
+    S(`<text x="4" y="${(H+1.55).toFixed(2)}" font-size="0.24" text-anchor="middle" fill="#555">▲ ด้านหน้าบ้าน • ระดับพื้น +0.55 ม. (ยกพื้น 50–60 ซม.) • บันได 3 ขั้น</text>`);
+  }
+  S('</svg>'); return o.join('');
+}
+
+/* ===================== BUDGET ===================== */
+function quantities(p){
+  const x={extA:0,intA:0,extL:0,intL:0,winA:0,winN:0,dSlide:0,dExt:0,dBed:0,dBath:0};
+  const Htot=Math.max(...p.rooms.map(r=>r.y+r.h)), hasProj=p.rooms.some(r=>r.x<0);
+  for(const wl of p.walls){
+    const I=wallInfo(wl), proj=Math.min(wl.x1,wl.x2)<-0.001, H=proj?2.3:2.7;
+    let open=0;
+    for(const op of wl.ops){
+      if(op.t==='w'){open+=op.w*1.1; x.winA+=op.w*1.1; x.winN++;}
+      else if(op.t==='cl'){open+=op.w*0.35; x.winA+=op.w*0.35; x.winN++;}
+      else if(op.t==='sd'){open+=op.w*2.1; x.dSlide++;}
+      else{open+=op.w*2.1; if(wl.ext) x.dExt++; else if(op.w<=0.7) x.dBath++; else x.dBed++;}
+    }
+    if(wl.ext){x.extL+=I.L; x.extA+=I.L*H-open;} else {x.intL+=I.L; x.intA+=I.L*H-open;}
+  }
+  const bath=p.rooms.find(r=>r.t==='bath');
+  x.bathFloor=bath.w*bath.h;
+  x.bathWall=2*(bath.w+bath.h)*2.0-0.7*2.0-0.5*0.5;       // wall tiles up to 2.0 m
+  x.dryFloor=p.rooms.filter(r=>r.t!=='bath').reduce((a,r)=>a+r.w*r.h,0);
+  x.paintA=x.extA*2+x.intA*2-x.bathWall;
+  x.hasProj=hasProj?1:0;
+  x.piles=hasProj?22:20;                                   // grid 5×4 (+2 under projection if present)
+  const sl=Math.sqrt(1+0.4*0.4);
+  x.roofA=9.2*sl*(Htot+1.2)+(hasProj?1.1*Math.sqrt(1+(0.4/1.1)**2)*2.1:0);
+  x.elec=p.rooms.reduce((a,r)=>a+Math.ceil(r.w*r.h/9)+({bed:3,liv:3,hall:1,bath:1}[r.t]),0);
+  x.area=p.rooms.reduce((a,r)=>a+r.w*r.h,0);
+  x.H=Htot;
+  return x;
+}
+const BUD=[
+  {g:'งานโครงสร้าง'},
+  {k:'pile', n:'เสาเข็ม + ฐานราก + ตอม่อ (ใต้พื้นยก)', u:'จุด', pr:7000, q:x=>x.piles},
+  {k:'slab', n:'คาน + พื้น ค.ส.ล. ยกสูง +0.55 ม.', u:'ตร.ม.', pr:2200, q:x=>x.area},
+  {k:'proj', n:'โครงสร้างส่วนยื่นห้องน้ำ 0.8 ม. + หลังคาเพิง', u:'ชุด', pr:9000, q:x=>x.hasProj},
+  {k:'step', n:'บันได ค.ส.ล. 3 ขั้น หน้าประตูภายนอก', u:'ชุด', pr:4500, q:x=>x.dExt+x.dSlide},
+  {k:'roof', n:'หลังคา (โครงเหล็ก + กระเบื้อง + เชิงชาย)', u:'ตร.ม.', pr:1200, q:x=>x.roofA},
+  {g:'งานผนังและตกแต่ง'},
+  {k:'extw', n:'ผนังภายนอก อิฐมวลเบา + ฉาบ 2 ด้าน', u:'ตร.ม.', pr:850, q:x=>x.extA},
+  {k:'intw', n:'ผนังภายใน อิฐมวลเบา + ฉาบ 2 ด้าน', u:'ตร.ม.', pr:700, q:x=>x.intA},
+  {k:'paint',n:'ทาสีรองพื้น + สีจริง (ภายใน/ภายนอก)', u:'ตร.ม.', pr:120, q:x=>x.paintA},
+  {k:'floor',n:'ปูกระเบื้องพื้น ห้องนอน/นั่งเล่น/โถง', u:'ตร.ม.', pr:450, q:x=>x.dryFloor},
+  {k:'btile',n:'กระเบื้องห้องน้ำ (พื้นกันลื่น + ผนังสูง 2 ม.)', u:'ตร.ม.', pr:600, q:x=>x.bathFloor+x.bathWall},
+  {k:'ceil', n:'ฝ้าเพดานยิปซัมฉาบเรียบ + ฉนวนกันความร้อน', u:'ตร.ม.', pr:400, q:x=>x.area},
+  {g:'งานประตู-หน้าต่าง'},
+  {k:'dslide',n:'ประตูบานเลื่อนกระจกหน้าบ้าน (เลื่อนคู่ 2.4 ม.)', u:'ชุด', pr:18000, q:x=>x.dSlide},
+  {k:'dext', n:'ประตูภายนอก ด้านข้าง/หลัง (บาน + วงกบ)', u:'ชุด', pr:6500, q:x=>x.dExt},
+  {k:'dbed', n:'ประตูห้องนอน (บาน + วงกบ + ลูกบิด)', u:'ชุด', pr:4500, q:x=>x.dBed},
+  {k:'dbath',n:'ประตูห้องน้ำ PVC', u:'ชุด', pr:3000, q:x=>x.dBath},
+  {k:'win',  n:'หน้าต่างอลูมิเนียม + กระจก + มุ้งลวด', u:'ตร.ม.', pr:3500, q:x=>x.winA},
+  {g:'งานระบบ'},
+  {k:'san',  n:'สุขภัณฑ์ (ชักโครก อ่างล้างหน้า ฝักบัว ก๊อก)', u:'ชุด', pr:15000, q:()=>1},
+  {k:'plumb',n:'ระบบประปา + ท่อน้ำทิ้ง + ถังบำบัด', u:'ชุด', pr:20000, q:()=>1},
+  {k:'elec', n:'จุดไฟฟ้า (ดวงโคม / ปลั๊ก / สวิตช์)', u:'จุด', pr:900, q:x=>x.elec},
+  {k:'elecm',n:'ตู้ไฟ + สายเมน + สายดิน', u:'ชุด', pr:12000, q:()=>1}
+];
+const PCT={oh:10,cont:5};
+const baht=v=>Math.round(v).toLocaleString('th-TH');
+function budgetCalc(){
+  return PLANS.map(p=>{
+    const x=quantities(p); let sub=0; const lines={};
+    for(const it of BUD){ if(it.g) continue; const q=it.q(x), c=q*it.pr; lines[it.k]={q,c}; sub+=c; }
+    const oh=sub*PCT.oh/100, cont=(sub+oh)*PCT.cont/100, total=sub+oh+cont;
+    return {x,lines,sub,oh,cont,total};
+  });
+}
+let BUDGET=[];
+function buildBudget(){
+  BUDGET=budgetCalc();
+  const min=Math.min(...BUDGET.map(b=>b.total)), max=Math.max(...BUDGET.map(b=>b.total));
+  const fq=(q,u)=>u==='ตร.ม.'?q.toFixed(1):String(Math.round(q*10)/10);
+  let h=`<thead><tr><th rowspan="2">รายการ</th><th rowspan="2">หน่วย</th><th rowspan="2">ราคา/หน่วย<br>(บาท)</th>${PLANS.map(p=>`<th colspan="2">${p.name}</th>`).join('')}</tr>
+         <tr>${PLANS.map(()=>`<th>ปริมาณ</th><th>จำนวนเงิน</th>`).join('')}</tr></thead><tbody>`;
+  for(const it of BUD){
+    if(it.g){h+=`<tr class="sub"><td class="l" colspan="${3+PLANS.length*2}">${it.g}</td></tr>`;continue;}
+    h+=`<tr><td class="l">${it.n}</td><td>${it.u}</td><td><input type="number" min="0" step="50" data-k="${it.k}" value="${it.pr}"></td>`+
+       BUDGET.map(b=>`<td class="q">${fq(b.lines[it.k].q,it.u)}</td><td>${baht(b.lines[it.k].c)}</td>`).join('')+`</tr>`;
+  }
+  const rowT=(lbl,f,cls='sub',inp='')=>`<tr class="${cls}"><td class="l" colspan="2">${lbl}</td><td>${inp}</td>${BUDGET.map(b=>`<td colspan="2" class="${cls==='tot'&&b.total===min?'cheap':''}">${f(b)}</td>`).join('')}</tr>`;
+  h+=rowT('รวมค่าวัสดุ + ค่าแรง',b=>baht(b.sub));
+  h+=rowT('ค่าดำเนินการ + กำไรผู้รับเหมา (%)',b=>baht(b.oh),'sub',`<input type="number" min="0" step="1" data-pct="oh" value="${PCT.oh}">`);
+  h+=rowT('เงินสำรองเผื่อเหลือเผื่อขาด (%)',b=>baht(b.cont),'sub',`<input type="number" min="0" step="1" data-pct="cont" value="${PCT.cont}">`);
+  h+=rowT('รวมงบประมาณทั้งสิ้น (บาท)',b=>baht(b.total)+(b.total===min?' ✅ ถูกสุด':''),'tot');
+  h+=rowT('เฉลี่ยต่อตารางเมตร',b=>baht(b.total/b.x.area)+` บาท/ตร.ม. <span class="q">(${b.x.area.toFixed(1)} ตร.ม.)</span>`);
+  h+=rowT('ส่วนต่างจากแบบที่ถูกที่สุด',b=>b.total===min?'—':'+'+baht(b.total-min));
+  h+='</tbody>';
+  const tb=document.getElementById('budTable'); tb.innerHTML=h;
+  tb.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{BUD.find(it=>it.k===i.dataset.k).pr=+i.value||0; buildBudget(); buildCompare();});
+  tb.querySelectorAll('input[data-pct]').forEach(i=>i.onchange=()=>{PCT[i.dataset.pct]=+i.value||0; buildBudget(); buildCompare();});
+  // chart + quantity summary
+  const ch=document.getElementById('budChart');
+  ch.innerHTML='<h3 style="margin:6px 0">เปรียบเทียบงบประมาณรวม</h3>'+BUDGET.map((b,i)=>`<div style="display:flex;align-items:center;gap:10px;margin:5px 0">
+     <div style="width:70px">${PLANS[i].name}</div><div style="flex:1"><div class="bar" style="width:${(55+45*(b.total-min*0.98)/(max-min*0.98||1)).toFixed(1)}%;${b.total===min?'background:linear-gradient(90deg,#2e8b57,#6cc08b)':''}">${baht(b.total)} บาท</div></div></div>`).join('')+
+    `<h3 style="margin:14px 0 6px">สรุปปริมาณงานหลักที่ทำให้ราคาต่างกัน</h3>
+     <table class="cmp"><thead><tr><th>รายการ</th>${PLANS.map(p=>`<th>${p.name}</th>`).join('')}</tr></thead><tbody>
+     ${[['ความยาวผนังภายนอก (ม.)',x=>x.extL.toFixed(1)],['ความยาวผนังภายใน (ม.)',x=>x.intL.toFixed(1)],['พื้นที่ผนังภายใน สุทธิ (ตร.ม.)',x=>x.intA.toFixed(1)],
+        ['ประตู ภายนอก / ห้องนอน / ห้องน้ำ',x=>`${x.dExt} / ${x.dBed} / ${x.dBath}`],['หน้าต่าง (บาน / ตร.ม.)',x=>`${x.winN} / ${x.winA.toFixed(1)}`],['จุดไฟฟ้า',x=>x.elec]]
+       .map(([n,f])=>`<tr><th>${n}</th>${BUDGET.map(b=>`<td style="text-align:center">${f(b.x)}</td>`).join('')}</tr>`).join('')}
+     </tbody></table>
+     <p class="hint">💡 งานที่เท่ากันทุกแบบ (เสาเข็ม พื้นยก หลังคา ฝ้า สุขภัณฑ์ ประปา) คิดเป็นสัดส่วนส่วนใหญ่ของงบ ส่วนต่างระหว่างแบบมาจาก <b>ความยาวผนังภายใน จำนวนประตู-หน้าต่าง และจุดไฟฟ้า</b> เป็นหลัก</p>`;
+}
+
+/* ===================== UI ===================== */
+const stars=n=>'<span class="stars">'+'★'.repeat(n)+'<span style="color:#ddd">'+'★'.repeat(5-n)+'</span></span>';
+const total=p=>Object.values(p.info.sc).reduce((a,b)=>a+b,0);
+function buildCompare(){
+  const best=Math.max(...PLANS.map(total));
+  const row=(h,f,cls)=>`<tr><th>${h}</th>${PLANS.map(p=>`<td${cls&&cls(p)?' class="best"':''}>${f(p)}</td>`).join('')}</tr>`;
+  const beds=p=>p.rooms.filter(r=>r.t==='bed').map(r=>`${r.n}: ${f1(r.w)}×${f1(r.h)} = <b>${f1(r.w*r.h)}</b> ตร.ม.`).join('<br>');
+  const scRow=(h,k)=>row(h,p=>stars(p.info.sc[k]));
+  let h=`<thead><tr><th>หัวข้อ</th>${PLANS.map(p=>`<th>${p.name}<br><small style="font-weight:400">${p.title}</small></th>`).join('')}</tr></thead><tbody>`;
+  h+=row('แปลน',p=>`<div class="thumb">${svgPlan(p,{furn:false,dims:false,labels:true})}</div>`);
+  h+=row('ขนาดตัวบ้าน / พื้นที่',p=>{const H=Math.max(...p.rooms.map(r=>r.y+r.h)), hp=p.rooms.some(r=>r.x<0), ar=p.rooms.reduce((a,r)=>a+r.w*r.h,0); return `8.0 × ${f1(H)} ม. (<b>${f1(ar)} ตร.ม.</b>)<br><small>${hp?'มีส่วนยื่นห้องน้ำ 0.8 ม.':'ทรงสี่เหลี่ยม ไม่มีส่วนยื่น'}</small>`;});
+  h+=row('แนวคิด',p=>p.info.concept);
+  h+=row('ห้องนอน',beds);
+  h+=row('ห้องน้ำ',p=>{const b=p.rooms.find(r=>r.t==='bath'), hp=b.x<0; return `1 ห้อง ${f1(b.h)}×${f1(b.w)} = <b>${f1(b.w*b.h)}</b> ตร.ม.<br><small>${hp?'ชักโครกในส่วนยื่น 0.8 ม.':'อยู่ในตัวบ้าน ไม่มีส่วนยื่น'}</small>`;});
+  h+=row('ห้องนั่งเล่น',p=>p.info.living);
+  h+=row('ทางเดิน/โถง',p=>p.info.circ);
+  h+=row('ประตูภายนอก',p=>p.info.doors);
+  h+=scRow('ความเป็นส่วนตัว','privacy');
+  h+=scRow('ใช้พื้นที่คุ้มค่า','eff');
+  h+=scRow('แสง/ลมธรรมชาติ','light');
+  h+=scRow('เข้าถึงห้องน้ำ','bath');
+  h+=scRow('ขนาดส่วนนั่งเล่น','living');
+  h+=row('ข้อดี',p=>'<ul>'+p.info.pros.map(x=>`<li>${x}</li>`).join('')+'</ul>');
+  h+=row('ข้อเสีย',p=>'<ul>'+p.info.cons.map(x=>`<li>${x}</li>`).join('')+'</ul>');
+  h+=row('เหมาะกับ',p=>p.info.fit);
+  h+=row('คะแนนรวม',p=>`<b style="font-size:18px">${total(p)}</b> / 25${total(p)===best?' 🏆':''}`,p=>total(p)===best);
+  if(BUDGET.length){const mn=Math.min(...BUDGET.map(b=>b.total));
+    h+=row('งบประมาณ (ประมาณการ)',p=>{const b=BUDGET[p.id-1]; return `<b style="font-size:17px">${baht(b.total)}</b> บาท<br><small>${baht(b.total/b.x.area)} บาท/ตร.ม.${b.total===mn?' • ✅ ถูกสุด':' • +'+baht(b.total-mn)}</small>`;},p=>BUDGET[p.id-1].total===mn);}
+  h+='</tbody>';
+  document.getElementById('cmpTable').innerHTML=h;
+  document.getElementById('recBox').innerHTML=`<b>🏆 แนะนำ:</b> <b>แบบที่ 4</b> (คะแนนสูงสุด) — ห้องน้ำอยู่กึ่งกลาง เดินถึงจากห้องนอนทั้งสองได้ใกล้ ส่วนกลางกว้างและได้แสง 3 ด้าน โดยไม่เสียพื้นที่ทางเดิน • <b>รองลงมา: แบบที่ 2</b> ห้องนอนเท่ากันและส่วนกลางเปิดโล่ง • เลือก <b>แบบที่ 1</b> หากเน้นความเป็นส่วนตัวสูงสุด • เลือก <b>แบบที่ 3</b> หากเน้นห้องนั่งเล่นยาวต่อเนื่อง`;
+}
+let cur2d=0;
+function show2D(i){
+  cur2d=i; const p=PLANS[i];
+  document.querySelectorAll('#sub2d button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  document.getElementById('svgBox').innerHTML=`<h3 style="margin:0 0 6px">${p.name}: ${p.title}</h3>`+svgPlan(p);
+  const sum=p.rooms.reduce((a,r)=>a+r.w*r.h,0);
+  document.getElementById('infoBox').innerHTML=`<h3 style="margin-top:0">ตารางพื้นที่ห้อง</h3>
+   <table class="sch"><tr><th>ห้อง</th><th>ขนาด (ม.)</th><th>ตร.ม.</th></tr>
+   ${p.rooms.map(r=>`<tr><td><span class="sw" style="background:${TYPES[r.t].c2}"></span>${r.n}</td><td>${f1(r.w)} × ${f1(r.h)}</td><td>${f1(r.w*r.h)}</td></tr>`).join('')}
+   <tr><th>รวม</th><th></th><th>${f1(sum)}</th></tr></table>
+   <p style="font-size:14.5px">${p.info.concept}</p>
+   <div class="note"><b>ข้อดี</b><ul>${p.info.pros.map(x=>`<li>${x}</li>`).join('')}</ul><b>ข้อควรพิจารณา</b><ul>${p.info.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <p class="hint">สัญลักษณ์: เส้นดำหนา = ผนัง • เส้นฟ้า 3 เส้น = หน้าต่าง • เส้นน้ำตาล+เส้นโค้ง = ประตูและทิศทางเปิด • แถบเทานอกผนัง = บันได 3 ขั้น (เนื่องจากยกพื้น 0.55 ม.)</p>`;
+}
+function initUI(){
+  document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('nav.main button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));
+    if(b.dataset.tab==='p3d'&&window.show3D) window.show3D(window.cur3d||0);
+  });
+  ['sub2d','sub3d'].forEach(id=>{
+    document.getElementById(id).innerHTML=PLANS.map((p,i)=>`<button data-i="${i}">${p.name} – ${p.title}</button>`).join('');
+  });
+  document.querySelectorAll('#sub2d button').forEach(b=>b.onclick=()=>show2D(+b.dataset.i));
+  document.querySelectorAll('#sub3d button').forEach(b=>b.onclick=()=>window.show3D&&window.show3D(+b.dataset.i));
+  buildBudget(); buildCompare(); show2D(0);
+}
+initUI();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const PLANS=window.PLANS, TYPES=window.TYPES, wallInfo=window.wallInfo;
+const FL=0.55, WH=2.7, TOP=FL+WH, PH=2.3;
+const box=document.getElementById('v3d');
+let renderer,scene,camera,controls,house,roofG,labelG,furnG,decoG,started=false;
+const mats={};
+function mat(c,o={}){const k=c+JSON.stringify(o); if(!mats[k]) mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:0.82,...o}); return mats[k];}
+function addBox(g,w,h,d,x,y,z,c,rot=0,o){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='string'?mat(c,o):c);
+  m.position.set(x,y,z); m.rotation.y=rot; m.castShadow=true; m.receiveShadow=true; g.add(m); return m;
+}
+function addCyl(g,rt,rb,h,x,y,z,c,o){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16),typeof c==='string'?mat(c,o):c);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; g.add(m); return m;
+}
+
+/* ---------- Procedural Textures (Wood Floor, Tile, Roof, Grass) ---------- */
+function makeWoodTex(){
+  const c=document.createElement('canvas'); c.width=512; c.height=512; const g=c.getContext('2d');
+  g.fillStyle='#cfa678'; g.fillRect(0,0,512,512);
+  const rows=8, rh=512/rows;
+  const tones=['#d7b286','#cca274','#d3ab7e','#c59a6b','#dcba90','#cfa678'];
+  for(let r=0;r<rows;r++){
+    const y=r*rh, off=(r%2)*160+(r%3)*55;
+    for(let k=-1;k<3;k++){
+      const x=k*256+off%256;
+      g.fillStyle=tones[(r*3+k+9)%tones.length];
+      g.fillRect(x,y,256,rh-1.5);
+      // subtle wood grain streaks
+      for(let s=0;s<14;s++){
+        g.fillStyle=s%2?'rgba(120,75,35,0.08)':'rgba(255,245,230,0.07)';
+        g.fillRect(x,y+2+s*(rh/14),256,1.2);
+      }
+      // plank end joint
+      g.fillStyle='rgba(95,62,32,0.32)'; g.fillRect(x,y,1.5,rh);
+    }
+    g.fillStyle='rgba(95,62,32,0.32)'; g.fillRect(0,y+rh-1.5,512,1.5);
+  }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace;
+  t.anisotropy=8; return t;
+}
+function makeTileTex(){
+  const c=document.createElement('canvas'); c.width=256; c.height=256; const g=c.getContext('2d');
+  g.fillStyle='#eceef0'; g.fillRect(0,0,256,256);
+  g.strokeStyle='#cfd4d9'; g.lineWidth=3;
+  for(let i=0;i<=256;i+=64){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(256,i);g.stroke();}
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function makeGrassTex(){
+  const c=document.createElement('canvas'); c.width=256; c.height=256; const g=c.getContext('2d');
+  g.fillStyle='#6f8c4a'; g.fillRect(0,0,256,256);
+  for(let i=0;i<1400;i++){
+    const k=i%4;
+    g.fillStyle=k===0?'rgba(165,150,98,0.22)':k===1?'rgba(75,112,48,0.28)':k===2?'rgba(130,152,82,0.18)':'rgba(120,96,68,0.16)';
+    g.fillRect((i*73)%256,(i*137)%256,4+(i%6),5+(i%7));
+  }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(8,14); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function makeFieldTex(){
+  // Plowed reddish-brown Thai farmland furrows (left & right of the lot)
+  const c=document.createElement('canvas'); c.width=256; c.height=256; const g=c.getContext('2d');
+  g.fillStyle='#8c715e'; g.fillRect(0,0,256,256);
+  for(let x=0;x<256;x+=16){
+    g.fillStyle='#785e4d'; g.fillRect(x,0,6,256);
+    g.fillStyle='#9b806d'; g.fillRect(x+6,0,5,256);
+  }
+  for(let i=0;i<600;i++){g.fillStyle='rgba(60,42,30,0.12)'; g.fillRect((i*61)%256,(i*113)%256,3,4);}
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(28,28); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function makeRoadTex(){
+  const c=document.createElement('canvas'); c.width=256; c.height=256; const g=c.getContext('2d');
+  g.fillStyle='#b6b8ba'; g.fillRect(0,0,256,256);
+  for(let i=0;i<700;i++){g.fillStyle=i%2?'rgba(255,255,255,0.06)':'rgba(60,62,65,0.08)'; g.fillRect((i*47)%256,(i*89)%256,4,4);}
+  g.fillStyle='rgba(70,72,75,0.32)'; g.fillRect(0,126,256,3); // concrete joint
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(16,1); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function makeSkyTex(){
+  // Golden-hour / dusk sky matching the site photos (soft blue zenith -> pale peach horizon)
+  const c=document.createElement('canvas'); c.width=32; c.height=256; const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0.0,'#5d8fc9'); gr.addColorStop(0.32,'#93bce2');
+  gr.addColorStop(0.47,'#d7e5f0'); gr.addColorStop(0.51,'#f2ddd0');
+  gr.addColorStop(0.56,'#d8cfc6'); gr.addColorStop(1.0,'#8d877a');
+  g.fillStyle=gr; g.fillRect(0,0,32,256);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function makeRoofTex(){
+  const c=document.createElement('canvas'); c.width=256; c.height=256; const g=c.getContext('2d');
+  g.fillStyle='#353b42'; g.fillRect(0,0,256,256);
+  for(let i=0;i<256;i+=16){
+    g.fillStyle='#262b30'; g.fillRect(i,0,3,256);
+    g.fillStyle='rgba(255,255,255,0.06)'; g.fillRect(i+3,0,2,256);
+  }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(8,4); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+let woodTex,tileTex,grassTex,fieldTex,roadTex,roofTex,siteG;
+
+function terrainY(x,z){
+  // Green raised plateau: x in [-1.4..20.6] (house sits right near left/West edge), z in [-13.5..17.5] -> y = 0.0 (1.0 m above road)
+  // Front slope: z from 17.5 (y = 0.0) smoothly down to 30.8 (y = -1.00 concrete road level)
+  // Left/Right/Rear banks drop to plowed farmland at y = -1.15
+  const roadY=-1.0, fieldY=-1.15;
+  let hz=0;
+  if(z>17.5){
+    const t=Math.min(1,(z-17.5)/13.3), s=t*t*(3-2*t);
+    hz=roadY*s;
+  } else if(z<-13.5){
+    const t=Math.min(1,(-13.5-z)/3.0);
+    hz=fieldY*t;
+  }
+  let side=0;
+  if(x<-1.4) side=Math.min(1,(-1.4-x)/3.0);
+  else if(x>20.6) side=Math.min(1,(x-20.6)/3.0);
+  return hz*(1-side)+fieldY*side;
+}
+
+function buildSite(){
+  siteG=new THREE.Group(); scene.add(siteG);
+  const roadY=-1.0, fieldY=-1.15;
+
+  // 1. Realistic 3D Sloped Terrain Mesh (Green plateau +1.0 m above road, house close to West/left edge)
+  // Spans x: -4.7..23.9 (28.6 m), z: -16.8..31.4 (48.2 m)
+  const tw=28.6, td=48.2, tcx=9.6, tcz=7.3;
+  const tg=new THREE.PlaneGeometry(tw,td,72,96);
+  tg.rotateX(-Math.PI/2);
+  const pos=tg.attributes.position;
+  for(let i=0;i<pos.count;i++){
+    const wx=pos.getX(i)+tcx, wz=pos.getZ(i)+tcz;
+    pos.setY(i,terrainY(wx,wz));
+  }
+  tg.computeVertexNormals();
+  const plotMesh=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({map:grassTex,roughness:0.96}));
+  plotMesh.position.set(tcx,0,tcz); plotMesh.receiveShadow=true; siteG.add(plotMesh);
+
+  // Smooth gravel/concrete driveway ribbon curving up the slope from the road to the front yard
+  for(let i=0;i<26;i++){
+    const f=i/25, dz=30.6-f*17.8, dx=7.6-Math.sin(f*Math.PI*0.7)*1.9;
+    const dy=terrainY(dx,dz);
+    const slopeAng=Math.atan2(terrainY(dx,dz-0.5)-terrainY(dx,dz+0.5),1.0);
+    const m=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.05,1.05),mat('#cfc4b2',{roughness:0.92}));
+    m.position.set(dx,dy+0.025,dz); m.rotation.x=-slopeAng; m.receiveShadow=true; siteG.add(m);
+  }
+
+  // Concrete boundary posts along rear & right edge sitting flush on terrain
+  for(const z of [-13,-6,2,10,18,26]){const py=terrainY(20.7,z); addBox(siteG,0.12,0.95,0.12,20.7,py+0.47,z,'#d2d3d0');}
+  for(const x of [-1.1,4.6,10.6,16.6]){const py=terrainY(x,-13.6); addBox(siteG,0.12,0.95,0.12,x,py+0.47,-13.6,'#d2d3d0');}
+
+  // 2. Concrete village road along front (South) at y = -1.00 m (1 m lower than green plateau!)
+  const road=new THREE.Mesh(new THREE.BoxGeometry(180,0.12,5.4),new THREE.MeshStandardMaterial({map:roadTex,roughness:0.88}));
+  road.position.set(10,roadY-0.06,33.6); road.receiveShadow=true; siteG.add(road);
+  // Grassy roadside shoulders at road level
+  addBox(siteG,180,0.08,3.2,10,roadY-0.08,37.8,'#6b8848');
+  // Roadside grass tufts along concrete road edge
+  for(let gx=-14;gx<=30;gx+=3.2){
+    const ty=terrainY(gx,30.7);
+    addBush(siteG,gx,30.7,0.18+(Math.abs(gx)%3)*0.04);
+    siteG.children[siteG.children.length-1].position.y=ty+0.1;
+  }
+  // Utility poles & overhead power lines running along the road (no pole in front of house; pole at East corner x = 22.5)
+  const poleXs=[-16,22.5,60];
+  for(const px of poleXs){
+    addBox(siteG,0.24,9.0,0.24,px,roadY+4.5,30.7,'#c6c8c9');
+    addBox(siteG,1.5,0.12,0.12,px,roadY+8.3,30.7,'#9fa3a6');
+    addBox(siteG,1.2,0.10,0.10,px,roadY+7.2,30.7,'#9fa3a6');
+  }
+  const wireM=new THREE.LineBasicMaterial({color:'#1d2024'});
+  for(const [wy,wz] of [[roadY+8.35,30.1],[roadY+8.35,30.7],[roadY+8.35,31.3],[roadY+7.25,30.4],[roadY+7.25,31.0]]){
+    for(let s=0;s<poleXs.length-1;s++){
+      const xA=poleXs[s], xB=poleXs[s+1], pts=[];
+      for(let i=0;i<=16;i++){const t=i/16, sag=Math.sin(t*Math.PI)*0.42; pts.push(new THREE.Vector3(xA+(xB-xA)*t,wy-sag,wz));}
+      siteG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),wireM));
+    }
+  }
+
+  // 3. Rear tree line (North, behind house - anchored at local terrain height)
+  const ttY=terrainY(10.5,-10.0);
+  addCyl(siteG,0.16,0.26,7.0,10.5,ttY+3.5,-10.0,'#5e4938');
+  [[0,7.4,0,1.65],[0.6,6.0,0.4,1.3],[-0.6,6.4,-0.3,1.35],[0.1,9.1,0,1.25],[0,4.7,0.2,1.15]].forEach(([dx,dy,dz,r],i)=>{
+    const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,1),mat(i%2?'#3d6138':'#4d7344',{roughness:0.95}));
+    m.position.set(10.5+dx,ttY+dy,-10.0+dz); m.scale.set(0.95,1.25,0.95); m.castShadow=true; siteG.add(m);
+  });
+  // Lush tree cluster on left-rear (West-North)
+  [[-4.8,-9.2,2.1],[-1.8,-10.5,2.4],[1.2,-11.8,1.9],[-7.5,-11.5,1.8],[5.2,-13.8,1.5],[16.5,-14.5,1.7]].forEach(([tx,tz,sc])=>{
+    const tg2=new THREE.Group(); tg2.position.y=terrainY(tx,tz); addTree(tg2,tx,tz,sc); siteG.add(tg2);
+  });
+
+  // 4. Neighbor's 2-story orange-red & white house on the far right (East, road level)
+  const nh1=new THREE.Group(); nh1.position.set(32.5,roadY,23.5); nh1.rotation.y=-0.12;
+  addBox(nh1,8.5,2.4,6.5,0,1.2,0,'#e8dfe0');
+  addBox(nh1,8.6,2.5,6.6,0,3.65,0,'#c6533b');
+  for(const wx of [-2.4,0,2.4]) addBox(nh1,1.1,0.95,0.12,wx,3.7,3.32,'#5e4332');
+  const r1=new THREE.Mesh(new THREE.ConeGeometry(6.8,1.9,4),mat('#8c9296',{roughness:0.7}));
+  r1.rotation.y=Math.PI/4; r1.scale.set(1.05,1,0.82); r1.position.set(0,5.8,0); nh1.add(r1);
+  siteG.add(nh1);
+
+  // 6. Distant neighbor houses across the concrete road (South, road level)
+  const nh2=new THREE.Group(); nh2.position.set(16,roadY,44);
+  addBox(nh2,9,2.8,6.5,0,1.4,0,'#b8483c'); addBox(nh2,9.8,0.22,7.2,0,3.0,0,'#3969a8');
+  siteG.add(nh2);
+  const nh3=new THREE.Group(); nh3.position.set(4,roadY,43.5);
+  addBox(nh3,10.5,2.7,6.2,0,1.35,0,'#e4c7c4'); addBox(nh3,11.2,0.22,6.8,0,2.85,0,'#8d9298');
+  siteG.add(nh3);
+}
+
+function init(){
+  renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.08;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  box.innerHTML=''; box.appendChild(renderer.domElement);
+  scene=new THREE.Scene(); scene.background=new THREE.Color('#c8ddec');
+  scene.fog=new THREE.Fog('#d8e2eb',52,165);
+  camera=new THREE.PerspectiveCamera(45,1,0.1,360);
+  controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
+  controls.maxPolarAngle=Math.PI*0.56; controls.minDistance=4; controls.maxDistance=85;
+
+  // Golden-hour Sky Dome
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(220,24,16),new THREE.MeshBasicMaterial({map:makeSkyTex(),side:THREE.BackSide,fog:false}));
+  scene.add(sky);
+
+  scene.add(new THREE.HemisphereLight('#dfeeff','#8f8c76',0.95));
+  const sun=new THREE.DirectionalLight('#ffeed4',1.65); sun.position.set(-18,16,20); sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.0004;
+  Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:2,far:65});
+  sun.target.position.set(4,0,4.25); scene.add(sun,sun.target);
+  const fill=new THREE.DirectionalLight('#c9e0ff',0.45); fill.position.set(16,10,-12); scene.add(fill);
+
+  woodTex=makeWoodTex(); tileTex=makeTileTex(); grassTex=makeGrassTex(); fieldTex=makeFieldTex(); roadTex=makeRoadTex(); roofTex=makeRoofTex();
+  // Surrounding plowed farmland plane (y = -1.15 m, below both the +1.0 m green plateau and the concrete road)
+  const gnd=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.MeshStandardMaterial({map:fieldTex,roughness:0.96}));
+  gnd.rotation.x=-Math.PI/2; gnd.position.y=-1.15; gnd.receiveShadow=true; scene.add(gnd);
+  buildSite();
+
+  roadView(); window.addEventListener('resize',resize);
+  (function loop(){requestAnimationFrame(loop); controls.update(); renderer.render(scene,camera);})();
+  document.getElementById('ckRoof').onchange=applyVis;
+  document.getElementById('ckLabel').onchange=applyVis;
+  document.getElementById('ckFurn').onchange=applyVis;
+  document.getElementById('ckDeco').onchange=applyVis;
+  document.getElementById('selRoof').onchange=()=>build(PLANS[window.cur3d]);
+  document.getElementById('btnRoad').onclick=()=>{document.getElementById('ckRoof').checked=true; document.getElementById('ckDeco').checked=true; applyVis(); roadView();};
+  document.getElementById('btnPersp').onclick=()=>{document.getElementById('ckRoof').checked=true; applyVis(); persp();};
+  document.getElementById('btnInt').onclick=()=>{document.getElementById('ckRoof').checked=false; applyVis(); camera.position.set(1.5,9.5,14.5); controls.target.set(4,0.8,4.2);};
+  document.getElementById('btnTop').onclick=()=>{document.getElementById('ckRoof').checked=false; applyVis(); camera.position.set(6,44,8.5); controls.target.set(6,0,8.0);};
+  started=true;
+}
+function roadView(){camera.position.set(-4.5,0.75,35.2); controls.target.set(6.5,1.8,6.5);}
+function persp(){camera.position.set(-5.8,6.8,17.5); controls.target.set(4.0,1.5,4.25);}
+function resize(){if(!renderer)return; const w=box.clientWidth,h=box.clientHeight; if(!w)return; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();}
+function applyVis(){
+  const r=document.getElementById('ckRoof').checked;
+  roofG.visible=r; labelG.visible=!r&&document.getElementById('ckLabel').checked;
+  furnG.visible=document.getElementById('ckFurn').checked;
+  const d=document.getElementById('ckDeco').checked;
+  decoG.visible=d; if(siteG) siteG.visible=d;
+}
+function label(text,x,z){
+  const c=document.createElement('canvas'); c.width=512; c.height=104; const g=c.getContext('2d');
+  g.fillStyle='rgba(255,255,255,0.9)'; g.beginPath(); g.roundRect(6,6,500,92,24); g.fill();
+  g.strokeStyle='rgba(47,93,80,0.25)'; g.lineWidth=4; g.stroke();
+  g.fillStyle='#2f5d50'; g.font='bold 40px Sarabun, Tahoma, sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText(text,256,54);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));
+  s.scale.set(2.1,0.43,1); s.position.set(x,TOP+0.55,z); s.renderOrder=10; labelG.add(s);
+}
+
+/* ---------- Helper: Trees, Bushes, Pots ---------- */
+function addTree(g,x,z,sc=1){
+  addCyl(g,0.07*sc,0.11*sc,1.6*sc,x,0.8*sc,z,'#6e5038');
+  const cols=['#4a7c47','#588e52','#689f5c'];
+  [[0,2.05,0,0.85],[0.45,1.75,0.25,0.58],[-0.42,1.8,-0.22,0.6],[0.1,2.45,-0.1,0.55]].forEach(([dx,dy,dz,r],i)=>{
+    const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r*sc,1),mat(cols[i%3],{roughness:0.9}));
+    m.position.set(x+dx*sc,dy*sc,z+dz*sc); m.castShadow=true; m.receiveShadow=true; g.add(m);
+  });
+}
+function addBush(g,x,z,r=0.32){
+  const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,1),mat('#5a8f52',{roughness:0.92}));
+  m.position.set(x,r*0.65,z); m.scale.set(1.15,0.75,1.15); m.castShadow=true; m.receiveShadow=true; g.add(m);
+}
+function addIndoorPlant(g,x,y,z,sc=1){
+  addCyl(g,0.13*sc,0.10*sc,0.26*sc,x,y+0.13*sc,z,'#f3f2ee',{roughness:0.4});
+  addCyl(g,0.11*sc,0.11*sc,0.03*sc,x,y+0.25*sc,z,'#4f3b2b');
+  addCyl(g,0.015*sc,0.02*sc,0.38*sc,x,y+0.42*sc,z,'#6b513a');
+  [[0,0.68,0,0.18],[0.12,0.56,0.08,0.13],[-0.11,0.58,-0.07,0.13]].forEach(([dx,dy,dz,r])=>{
+    const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r*sc,1),mat('#4f824b',{roughness:0.8}));
+    m.position.set(x+dx*sc,y+dy*sc,z+dz*sc); m.castShadow=true; g.add(m);
+  });
+}
+
+function build(p){
+  if(house) scene.remove(house);
+  house=new THREE.Group(); roofG=new THREE.Group(); labelG=new THREE.Group(); furnG=new THREE.Group(); decoG=new THREE.Group();
+  house.add(roofG,labelG,furnG,decoG); scene.add(house);
+  const bath=p.rooms.find(r=>r.t==='bath');
+  const HD=Math.max(...p.rooms.map(r=>r.y+r.h)), hasProj=p.rooms.some(r=>r.x<0);
+
+  /* ===== 1. RAISED MODERN BASE (+0.55 m) ===== */
+  // Crisp white slab fascia + recessed dark-grey shadow skirt & piers
+  addBox(house,8.18,0.16,HD+0.18,4,FL-0.08,HD/2,'#f4f4f1');
+  if(hasProj) addBox(house,0.88,0.16,bath.h+0.12,-0.4,FL-0.08,bath.y+bath.h/2,'#f4f4f1');
+  // Recessed dark charcoal plinth (shows raised height cleanly with modern shadow line)
+  addBox(house,7.86,FL-0.16,HD-0.14,4,(FL-0.16)/2,HD/2,'#4b5056');
+  if(hasProj) addBox(house,0.72,FL-0.16,bath.h-0.12,-0.44,(FL-0.16)/2,bath.y+bath.h/2,'#4b5056');
+  // Visible corner/edge support piers
+  for(const x of [0.06,4,7.94]) for(const z of [0.06,HD/2,HD-0.06]) addBox(house,0.22,FL-0.16,0.22,x,(FL-0.16)/2,z,'#d8d7d2');
+  if(hasProj) for(const z of [bath.y+0.08,bath.y+bath.h-0.08]) addBox(house,0.18,FL-0.16,0.18,-0.72,(FL-0.16)/2,z,'#d8d7d2');
+
+  /* ===== 2. FLOORS (Warm Wood-Grain Planks + Modern Bathroom Tile) ===== */
+  for(const r of p.rooms){
+    let fm;
+    if(r.t==='bath'){
+      const t=tileTex.clone(); t.needsUpdate=true; t.repeat.set(r.w/1.2,r.h/1.2);
+      fm=new THREE.MeshStandardMaterial({map:t,roughness:0.35,metalness:0.05});
+    } else {
+      const t=woodTex.clone(); t.needsUpdate=true; t.repeat.set(r.w/2.2,r.h/2.2);
+      fm=new THREE.MeshStandardMaterial({map:t,roughness:0.42,metalness:0.04});
+    }
+    const flY=r.t==='bath'?FL-0.015:FL+0.01;
+    addBox(house,r.w,0.025,r.h,r.x+r.w/2,flY,r.y+r.h/2,fm);
+  }
+
+  /* ===== 3. MODERN WHITE WALLS, BLACK-FRAME WINDOWS, WOOD DOORS ===== */
+  const extDoorCoords=[];
+  const wallWhiteExt='#fafaf7', wallWhiteInt='#ffffff', frameBlk='#262a2e';
+  for(const wl of p.walls){
+    const I=wallInfo(wl), rot=Math.atan2(-I.dy,I.dx), col=wl.ext?wallWhiteExt:wallWhiteInt;
+    const proj=Math.min(wl.x1,wl.x2)<-0.001, H=proj?PH:WH;
+    const piece=(a,b,y0,h,c=col,th=I.t,o)=>{const m=(a+b)/2,[cx,cz]=I.P(m); return addBox(house,b-a,h,th,cx,y0+h/2,cz,c,rot,o);};
+    for(const s of I.list){
+      if(s.k==='s'){
+        piece(s.a,s.b,FL,H);
+        // subtle white baseboard trim inside
+        if(!wl.ext) piece(s.a,s.b,FL+0.02,0.08,'#f2f0eb',I.t+0.02);
+      } else if(s.k==='w'){
+        const wLen=s.b-s.a, wy0=FL+0.85, wh=1.25;
+        piece(s.a,s.b,FL,0.85); piece(s.a,s.b,wy0+wh,H-(0.85+wh));
+        // Modern black aluminum outer frame
+        piece(s.a,s.b,wy0,0.045,frameBlk,I.t+0.03,{roughness:0.35,metalness:0.4});
+        piece(s.a,s.b,wy0+wh-0.045,0.045,frameBlk,I.t+0.03,{roughness:0.35,metalness:0.4});
+        piece(s.a,s.a+0.045,wy0,wh,frameBlk,I.t+0.03,{roughness:0.35,metalness:0.4});
+        piece(s.b-0.045,s.b,wy0,wh,frameBlk,I.t+0.03,{roughness:0.35,metalness:0.4});
+        // Center mullion for wider windows
+        if(wLen>=1.0){
+          const mid=(s.a+s.b)/2;
+          piece(mid-0.02,mid+0.02,wy0,wh,frameBlk,I.t+0.01,{roughness:0.35,metalness:0.4});
+        }
+        // Reflective modern glass
+        piece(s.a+0.04,s.b-0.04,wy0+0.04,wh-0.08,'#b6ddf2',0.025,{transparent:true,opacity:0.38,roughness:0.08,metalness:0.25});
+        // Clean white sill
+        piece(s.a-0.03,s.b+0.03,wy0-0.03,0.035,'#ffffff',I.t+0.07);
+      } else if(s.k==='cl'){
+        // High small clerestory light slot near top of bathroom wall (no eye-level window)
+        const cy0=FL+2.15, ch=0.35;
+        piece(s.a,s.b,FL,2.15); piece(s.a,s.b,cy0+ch,H-(2.15+ch));
+        piece(s.a,s.b,cy0,0.035,frameBlk,I.t+0.02,{roughness:0.35,metalness:0.4});
+        piece(s.a,s.b,cy0+ch-0.035,0.035,frameBlk,I.t+0.02,{roughness:0.35,metalness:0.4});
+        piece(s.a,s.a+0.035,cy0,ch,frameBlk,I.t+0.02,{roughness:0.35,metalness:0.4});
+        piece(s.b-0.035,s.b,cy0,ch,frameBlk,I.t+0.02,{roughness:0.35,metalness:0.4});
+        // Frosted translucent glass for privacy + natural light
+        piece(s.a+0.03,s.b-0.03,cy0+0.03,ch-0.06,'#e2f1fa',0.02,{transparent:true,opacity:0.55,roughness:0.35});
+      } else if(s.k==='sd'){
+        // ===== MODERN DOUBLE SLIDING GLASS DOOR (2 center panels sliding apart) =====
+        const op=s.op, dh=2.16, ux=I.nx*op.s, uy=I.ny*op.s, ox=-ux, oz=-uy;
+        const [cx,cz]=I.P(op.p), sr=Math.atan2(-I.dy,I.dx);
+        const frameM=mat(frameBlk,{roughness:0.3,metalness:0.45});
+        const glassM=mat('#b8dff5',{transparent:true,opacity:0.34,roughness:0.06,metalness:0.25});
+        // Header wall above door
+        piece(s.a,s.b,FL+dh,H-dh);
+        // Perimeter matte-black aluminum frame + double tracks + white threshold
+        piece(s.a,s.b,FL,0.035,'#eae9e4',I.t+0.05);
+        piece(s.a,s.b,FL+0.03,0.03,frameM,I.t+0.02);
+        piece(s.a,s.b,FL+dh-0.045,0.045,frameM,I.t+0.03);
+        piece(s.a,s.a+0.05,FL,dh,frameM,I.t+0.03);
+        piece(s.b-0.05,s.b,FL,dh,frameM,I.t+0.03);
+        // Helper to place a framed glass panel along wall at track offset `toff`
+        const panel=(u1,u2,toff,handleSide=0)=>{
+          const pw=u2-u1, um=(u1+u2)/2, [px,pz]=I.P(um);
+          const x=px+I.nx*toff, z=pz+I.ny*toff, st=0.04, ph=dh-0.08;
+          // Glass pane
+          addBox(house,pw-st*1.8,ph-st*1.8,0.016,x,FL+0.04+ph/2,z,glassM,sr);
+          // Slim black aluminum sash frame (top, bottom, left, right)
+          addBox(house,pw,st,0.035,x,FL+0.04+st/2,z,frameM,sr);
+          addBox(house,pw,st,0.035,x,FL+0.04+ph-st/2,z,frameM,sr);
+          const [lx,lz]=I.P(u1+st/2), [rx,rz]=I.P(u2-st/2);
+          addBox(house,st,ph,0.035,lx+I.nx*toff,FL+0.04+ph/2,lz+I.ny*toff,frameM,sr);
+          addBox(house,st,ph,0.035,rx+I.nx*toff,FL+0.04+ph/2,rz+I.ny*toff,frameM,sr);
+          // Vertical modern pull handle on sliding edge
+          if(handleSide){
+            const hu=handleSide>0?u2-0.08:u1+0.08, [hx,hz]=I.P(hu);
+            addBox(house,0.024,0.42,0.065,hx+I.nx*toff,FL+1.06,hz+I.ny*toff,frameM,sr);
+          }
+        };
+        const qw=op.w/4, slideOpen=0.28; // 2 center glass leaves slid apart so opening is visible
+        // 2 Fixed outer sidelights (outer track)
+        panel(s.a+0.04, s.a+qw+0.02, 0.032, 0);
+        panel(s.b-qw-0.02, s.b-0.04, 0.032, 0);
+        // 2 Sliding center glass doors (inner track, slid apart left & right)
+        panel(s.a+qw-slideOpen, s.a+qw*2-slideOpen, -0.028, 1);
+        panel(s.b-qw*2+slideOpen, s.b-qw+slideOpen, -0.028, -1);
+
+        // Interior floor-to-ceiling sheer + linen curtains framing the sliding glass door
+        const cin=0.14; // slightly inside room
+        const [clx,clz]=I.P(s.a-0.12), [crx,crz]=I.P(s.b+0.12);
+        addBox(furnG,op.w+0.48,0.025,0.025,cx+ux*cin,FL+dh+0.18,cz+uy*cin,frameM,sr); // curtain rod
+        addBox(furnG,0.28,dh+0.14,0.09,clx+ux*cin,FL+(dh+0.14)/2,clz+uy*cin,'#ede8de',sr,{roughness:0.95});
+        addBox(furnG,0.28,dh+0.14,0.09,crx+ux*cin,FL+(dh+0.14)/2,crz+uy*cin,'#ede8de',sr,{roughness:0.95});
+        addBox(furnG,0.16,dh+0.12,0.05,clx+I.dx*0.18+ux*(cin-0.03),FL+(dh+0.12)/2,clz+I.dy*0.18+uy*(cin-0.03),'#ffffff',sr,{transparent:true,opacity:0.62,roughness:0.95});
+        addBox(furnG,0.16,dh+0.12,0.05,crx-I.dx*0.18+ux*(cin-0.03),FL+(dh+0.12)/2,crz-I.dy*0.18+uy*(cin-0.03),'#ffffff',sr,{transparent:true,opacity:0.62,roughness:0.95});
+
+        if(wl.ext){
+          extDoorCoords.push({cx,cz,ox,oz,dx:I.dx,dy:I.dy,w:op.w});
+          // Wide floating modern 3-step entrance with warm LED under-step strip glow
+          for(let i=0;i<3;i++){
+            const d=I.t/2+i*0.34+0.17, h=FL*(3-i)/3;
+            addBox(house,op.w+0.36,h-0.045,0.30,cx+ox*d,(h-0.045)/2,cz+oz*d,'#52585e',sr);
+            addBox(house,op.w+0.48,0.048,0.36,cx+ox*d,h-0.024,cz+oz*d,'#f2f1ec',sr,{roughness:0.55});
+            // Subtle warm LED strip tucked under each step lip
+            addBox(decoG,op.w+0.34,0.015,0.02,cx+ox*(d+0.16),h-0.052,cz+oz*(d+0.16),'#ffefc7',sr,{emissive:'#ffca6b',emissiveIntensity:0.85});
+          }
+          // Modern cantilevered canopy awning (black trim + warm wood-slat soffit + recessed downlights)
+          const canD=0.95, canW=op.w+0.55, canY=FL+dh+0.16;
+          addBox(decoG,canW,0.09,canD,cx+ox*(I.t/2+canD/2),canY,cz+oz*(I.t/2+canD/2),frameM,sr);
+          addBox(decoG,canW-0.12,0.025,canD-0.12,cx+ox*(I.t/2+canD/2),canY-0.045,cz+oz*(I.t/2+canD/2),'#c99e6e',sr,{roughness:0.65});
+          for(const dl of [-0.7,0,0.7]){
+            const lx=cx+I.dx*dl+ox*(I.t/2+canD*0.52), lz=cz+I.dy*dl+oz*(I.t/2+canD*0.52);
+            addCyl(decoG,0.055,0.055,0.015,lx,canY-0.06,lz,'#fff4d2',{emissive:'#ffd27a',emissiveIntensity:1.1});
+          }
+          // Modern up-down exterior sconces + twin sculpted ceramic planters flanking steps
+          const lx=I.t/2+0.06;
+          for(const side of [-1,1]){
+            const off=op.w/2+0.26, px=cx+I.dx*off*side+ox*lx, pz=cz+I.dy*off*side+oz*lx;
+            addBox(decoG,0.08,0.24,0.08,px,FL+1.82,pz,frameM,sr);
+            addBox(decoG,0.06,0.03,0.06,px,FL+1.95,pz,'#fff2cc',sr,{emissive:'#ffcf70',emissiveIntensity:1.0});
+            addBox(decoG,0.06,0.03,0.06,px,FL+1.69,pz,'#fff2cc',sr,{emissive:'#ffcf70',emissiveIntensity:1.0});
+            // Twin modern white ceramic planters beside the entrance steps
+            const ptx=cx+I.dx*(op.w/2+0.52)*side+ox*(I.t/2+0.52), ptz=cz+I.dy*(op.w/2+0.52)*side+oz*(I.t/2+0.52);
+            addIndoorPlant(decoG,ptx,0.02,ptz,1.35);
+          }
+          // Warm vertical oak accent battens beside left of entrance + modern black house plaque
+          for(let bi=0;bi<4;bi++){
+            const boff=-(op.w/2+0.44+bi*0.09);
+            addBox(decoG,0.045,2.25,0.035,cx+I.dx*boff+ox*(I.t/2+0.02),FL+1.12,cz+I.dy*boff+oz*(I.t/2+0.02),'#c99e6e',sr);
+          }
+          addBox(decoG,0.26,0.14,0.025,cx+I.dx*(op.w/2+0.26)+ox*(I.t/2+0.02),FL+1.45,cz+I.dy*(op.w/2+0.26)+oz*(I.t/2+0.02),frameM,sr);
+        }
+      } else {
+        piece(s.a,s.b,FL+2.12,H-2.12);
+        // Door frame
+        piece(s.a,s.a+0.045,FL,2.12,wl.ext?frameBlk:'#e5e2dc',I.t+0.02);
+        piece(s.b-0.045,s.b,FL,2.12,wl.ext?frameBlk:'#e5e2dc',I.t+0.02);
+        piece(s.a,s.b,FL+2.08,0.045,wl.ext?frameBlk:'#e5e2dc',I.t+0.02);
+        const op=s.op, ux=I.nx*op.s, uy=I.ny*op.s, [hx,hz]=I.P(op.h?s.b-0.04:s.a+0.04);
+        const ldx=op.h?-I.dx:I.dx, ldy=op.h?-I.dy:I.dy;
+        const dw=op.w-0.08, dCol=wl.ext?'#b88858':(op.w<=0.7?'#f4f5f6':'#e8dfd1');
+        // Door leaf angled ~55 deg inward from closed position toward swing direction (ux, uy)
+        const vx=ux*0.82+ldx*0.57, vz=uy*0.82+ldy*0.57, vL=Math.hypot(vx,vz);
+        const dlx=vx/vL, dlz=vz/vL, openAng=Math.atan2(-dlz,dlx);
+        addBox(house,dw,2.06,0.045,hx+dlx*dw/2,FL+1.04,hz+dlz*dw/2,dCol,openAng,{roughness:0.55});
+        // Sleek black door handle
+        addBox(house,0.03,0.28,0.08,hx+dlx*(dw-0.12),FL+1.02,hz+dlz*(dw-0.12),frameBlk,openAng,{roughness:0.3,metalness:0.6});
+        if(wl.ext){
+          // Modern 3-step terrazzo/concrete staircase with dark shadow risers
+          const ox=-ux, oz=-uy, [cx,cz]=I.P(op.p), sr=Math.atan2(-I.dy,I.dx);
+          extDoorCoords.push({cx,cz,ox,oz,dx:I.dx,dy:I.dy,w:op.w});
+          for(let i=0;i<3;i++){
+            const d=I.t/2+i*0.32+0.16, h=FL*(3-i)/3;
+            addBox(house,op.w+0.36,h-0.04,0.29,cx+ox*d,(h-0.04)/2,cz+oz*d,'#5a6066',sr);
+            addBox(house,op.w+0.42,0.045,0.34,cx+ox*d,h-0.022,cz+oz*d,'#efeee9',sr,{roughness:0.6});
+          }
+          // Modern exterior up-down wall lamps beside door
+          const lx=I.t/2+0.06;
+          for(const side of [-1,1]){
+            const off=op.w/2+0.26, px=cx+I.dx*off*side+ox*lx, pz=cz+I.dy*off*side+oz*lx;
+            addBox(decoG,0.08,0.22,0.08,px,FL+1.85,pz,frameBlk,sr,{roughness:0.3,metalness:0.5});
+            addBox(decoG,0.06,0.03,0.06,px,FL+1.97,pz,'#fff2cc',sr,{emissive:'#ffcf70',emissiveIntensity:0.9});
+            addBox(decoG,0.06,0.03,0.06,px,FL+1.73,pz,'#fff2cc',sr,{emissive:'#ffcf70',emissiveIntensity:0.9});
+          }
+        }
+      }
+    }
+  }
+  // Header wall above bathroom projection opening (only when plan has projection)
+  if(hasProj) addBox(house,0.15,WH-PH,bath.h,0,FL+PH+(WH-PH)/2,bath.y+bath.h/2,wallWhiteExt);
+
+  /* ===== 4. MODERN INTERIOR FURNITURE (White + Warm Oak + Soft Neutrals) ===== */
+  const F=furnG;
+  const oak='#c99e6e', oakDark='#9c754d', whiteF='#f7f7f5', fabric='#e6e1d6', sage='#8ca393', blk='#2a2e33';
+  for(const f of p.furn){
+    const cx=f.x+f.w/2, cz=f.y+f.h/2;
+    switch(f.t){
+      case 'bed':{
+        const vert=f.h>f.w;
+        // Oak platform frame + legs
+        addBox(F,f.w,0.22,f.h,cx,FL+0.15,cz,oak);
+        // Crisp white mattress
+        addBox(F,f.w-0.08,0.20,f.h-0.08,cx,FL+0.34,cz,'#ffffff',{roughness:0.9});
+        if(vert){
+          const headTop=f.y<4; // against y=0 or y=8.5
+          const hy=headTop?f.y+0.05:f.y+f.h-0.05;
+          const py=headTop?f.y+0.34:f.y+f.h-0.34;
+          const by=headTop?f.y+f.h-0.45:f.y+0.45;
+          // Oak headboard
+          addBox(F,f.w+0.04,0.88,0.08,cx,FL+0.46,hy,oak);
+          // 2 Plump white pillows
+          addBox(F,0.58,0.14,0.36,cx-0.36,FL+0.50,py,'#f7f6f2',{roughness:0.95});
+          addBox(F,0.58,0.14,0.36,cx+0.36,FL+0.50,py,'#f7f6f2',{roughness:0.95});
+          // Sage throw blanket
+          addBox(F,f.w-0.04,0.22,0.72,cx,FL+0.35,by,sage,{roughness:0.95});
+          // Bedside table + warm lamp
+          const tx=f.x+f.w+0.24, ty=headTop?f.y+0.25:f.y+f.h-0.25;
+          addBox(F,0.36,0.42,0.36,tx,FL+0.21,ty,oak);
+          addCyl(F,0.08,0.10,0.18,tx,FL+0.51,ty,'#fff8e6',{emissive:'#ffe1a8',emissiveIntensity:0.35});
+        } else {
+          const headLeft=f.x<3;
+          const hx=headLeft?f.x+0.05:f.x+f.w-0.05;
+          const px=headLeft?f.x+0.34:f.x+f.w-0.34;
+          const bx=headLeft?f.x+f.w-0.45:f.x+0.45;
+          addBox(F,0.08,0.88,f.h+0.04,hx,FL+0.46,cz,oak);
+          addBox(F,0.36,0.14,0.58,px,FL+0.50,cz-0.36,'#f7f6f2',{roughness:0.95});
+          addBox(F,0.36,0.14,0.58,px,FL+0.50,cz+0.36,'#f7f6f2',{roughness:0.95});
+          addBox(F,0.72,0.22,f.h-0.04,bx,FL+0.35,cz,sage,{roughness:0.95});
+        }
+        break;
+      }
+      case 'ward':{
+        // Sleek white built-in wardrobe with oak vertical accent handles
+        addBox(F,f.w,2.15,f.h,cx,FL+1.08,cz,whiteF,{roughness:0.45});
+        if(f.w>f.h){
+          const fz=f.y<4?f.y+f.h+0.008:f.y-0.008;
+          for(const ox of [-0.12,0.12]) addBox(F,0.03,0.75,0.02,cx+ox,FL+1.05,fz,oak);
+          addBox(F,0.015,2.12,0.01,cx,FL+1.08,fz,'#d8d6d0');
+        } else {
+          const fx=f.x<4?f.x+f.w+0.008:f.x-0.008;
+          for(const oz of [-0.12,0.12]) addBox(F,0.02,0.75,0.03,fx,FL+1.05,cz+oz,oak);
+          addBox(F,0.01,2.12,0.015,fx,FL+1.08,cz,'#d8d6d0');
+        }
+        break;
+      }
+      case 'sofa':{
+        // Modern minimalist beige/cream fabric sofa + area rug
+        const faceRight=f.x<4;
+        const bx=faceRight?f.x+0.12:f.x+f.w-0.12;
+        const sx=faceRight?cx+0.08:cx-0.08;
+        // Cozy woven rug extending toward coffee table
+        addBox(F,2.1,0.015,f.h+0.5,faceRight?f.x+1.15:f.x+f.w-1.15,FL+0.03,cz,'#eae5da',{roughness:0.98});
+        // Sofa base & legs
+        addBox(F,f.w-0.04,0.14,f.h-0.04,cx,FL+0.15,cz,oakDark);
+        // Seat cushions
+        addBox(F,f.w-0.04,0.20,f.h-0.16,sx,FL+0.32,cz,fabric,{roughness:0.95});
+        // Backrest
+        addBox(F,0.20,0.52,f.h,bx,FL+0.52,cz,fabric,{roughness:0.95});
+        // Armrests
+        addBox(F,f.w,0.40,0.14,cx,FL+0.40,f.y+0.07,fabric,{roughness:0.95});
+        addBox(F,f.w,0.40,0.14,cx,FL+0.40,f.y+f.h-0.07,fabric,{roughness:0.95});
+        // Accent throw pillows
+        const px=faceRight?bx+0.16:bx-0.16;
+        addBox(F,0.14,0.32,0.34,px,FL+0.55,cz-0.55,sage,{roughness:0.95});
+        addBox(F,0.14,0.32,0.34,px,FL+0.55,cz+0.55,'#d4a97d',{roughness:0.95});
+        // Potted indoor plant & modern standing floor lamp beside sofa + warm interior glow
+        addIndoorPlant(F,cx,FL+0.02,f.y-0.28,1.0);
+        const lmpZ=f.y+f.h+0.26;
+        addCyl(F,0.14,0.15,0.03,cx,FL+0.03,lmpZ,blk,{metalness:0.5});
+        addCyl(F,0.014,0.014,1.45,cx,FL+0.76,lmpZ,blk,{metalness:0.5});
+        addCyl(F,0.13,0.18,0.24,cx,FL+1.52,lmpZ,'#fff6e3',{emissive:'#ffd894',emissiveIntensity:0.55});
+        const warmL=new THREE.PointLight('#ffe7be',1.2,7.5); warmL.position.set(faceRight?cx+1.2:cx-1.2,FL+2.2,cz); F.add(warmL);
+        break;
+      }
+      case 'table':{
+        // Minimalist oak coffee table with legs + decor vase
+        addBox(F,f.w,0.05,f.h,cx,FL+0.38,cz,oak,{roughness:0.4});
+        for(const dx of [-f.w/2+0.06,f.w/2-0.06]) for(const dz of [-f.h/2+0.06,f.h/2-0.06])
+          addCyl(F,0.02,0.015,0.36,cx+dx,FL+0.18,cz+dz,blk);
+        addCyl(F,0.05,0.07,0.16,cx,FL+0.48,cz-0.12,'#ffffff',{roughness:0.3});
+        addBox(F,0.18,0.03,0.24,cx,FL+0.42,cz+0.16,'#3d5a52');
+        break;
+      }
+      case 'dining':{
+        // Modern oak dining table + 4 minimalist white/oak chairs
+        addBox(F,f.w,0.05,f.h,cx,FL+0.73,cz,oak,{roughness:0.4});
+        for(const dx of [-f.w/2+0.08,f.w/2-0.08]) for(const dz of [-f.h/2+0.08,f.h/2-0.08])
+          addCyl(F,0.025,0.02,0.71,cx+dx,FL+0.36,cz+dz,oakDark);
+        // Table centerpiece vase + minimalist runner
+        addBox(F,f.w-0.12,0.01,0.22,cx,FL+0.76,cz,'#ece8df');
+        addCyl(F,0.04,0.06,0.18,cx,FL+0.85,cz,'#d4a97d',{roughness:0.35});
+        // 4 chairs (2 each long side)
+        for(const s of [-1,1]) for(const ox of [-0.3,0.3]){
+          const chz=cz+s*(f.h/2+0.24);
+          addBox(F,0.38,0.04,0.36,cx+ox,FL+0.44,chz,whiteF,{roughness:0.4});
+          addBox(F,0.38,0.38,0.04,cx+ox,FL+0.64,chz+s*0.16,whiteF,{roughness:0.4});
+          for(const lx of [-0.15,0.15]) for(const lz of [-0.14,0.14])
+            addCyl(F,0.014,0.012,0.42,cx+ox+lx,FL+0.21,chz+lz,oakDark);
+        }
+        break;
+      }
+      case 'washer':{
+        addBox(F,f.w,0.85,f.h,cx,FL+0.425,cz,'#f9f9f9',{roughness:0.3});
+        addBox(F,f.w-0.04,0.12,0.02,cx,FL+0.76,f.y+f.h+0.01,'#e2e5e8');
+        const drum=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.04,20),mat('#2d333b',{roughness:0.2,metalness:0.4}));
+        drum.rotation.x=Math.PI/2; drum.position.set(cx,FL+0.42,f.y+f.h+0.01); F.add(drum);
+        break;
+      }
+      case 'sink':{
+        // Floating modern white vanity + oak top + basin + round mirror
+        addBox(F,f.w+0.1,0.48,f.h,cx,FL+0.54,cz,whiteF,{roughness:0.35});
+        addBox(F,f.w+0.12,0.04,f.h+0.02,cx,FL+0.80,cz,oak,{roughness:0.4});
+        addCyl(F,0.17,0.13,0.12,cx,FL+0.88,cz,'#ffffff',{roughness:0.15});
+        addCyl(F,0.015,0.015,0.16,cx,FL+0.90,f.y+0.06,blk,{metalness:0.7,roughness:0.2});
+        // Round mirror on bathroom wall
+        const mir=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.025,28),mat('#dcebf5',{roughness:0.05,metalness:0.85}));
+        mir.rotation.x=Math.PI/2; mir.position.set(cx,FL+1.45,f.y-0.01); F.add(mir);
+        break;
+      }
+      case 'toilet':{
+        if(f.dir==='s'){
+          addBox(F,0.38,0.74,0.19,cx,FL+0.36,f.y+0.10,'#ffffff',{roughness:0.15});
+          addCyl(F,0.18,0.14,0.36,cx,FL+0.18,f.y+0.40,'#ffffff',{roughness:0.15});
+          addBox(F,0.36,0.06,0.42,cx,FL+0.39,f.y+0.38,'#ffffff',{roughness:0.15});
+        } else {
+          addBox(F,0.19,0.74,0.38,f.x+0.10,FL+0.36,cz,'#ffffff',{roughness:0.15});
+          addCyl(F,0.18,0.14,0.36,f.x+0.40,FL+0.18,cz,'#ffffff',{roughness:0.15});
+          addBox(F,0.42,0.06,0.36,f.x+0.38,FL+0.39,cz,'#ffffff',{roughness:0.15});
+        }
+        break;
+      }
+      case 'shower':{
+        // Frameless glass screen with slim black trim + rain shower
+        addBox(F,f.w,0.03,f.h,cx,FL+0.01,cz,'#e3e6e9',{roughness:0.4});
+        addBox(F,0.018,1.95,f.h-0.08,f.x+f.w,FL+0.98,cz,'#cbe7f5',0,{transparent:true,opacity:0.28,roughness:0.08,metalness:0.2});
+        addBox(F,0.03,1.98,0.03,f.x+f.w,FL+0.99,f.y+0.04,blk,{metalness:0.5});
+        addBox(F,0.03,1.98,0.03,f.x+f.w,FL+0.99,f.y+f.h-0.04,blk,{metalness:0.5});
+        addBox(F,0.03,0.03,f.h-0.06,f.x+f.w,FL+1.98,cz,blk,{metalness:0.5});
+        // Rain shower pipe & head
+        addCyl(F,0.012,0.012,1.0,cx,FL+1.55,f.y+0.04,blk,{metalness:0.7});
+        addCyl(F,0.11,0.11,0.02,cx,FL+2.02,f.y+0.26,blk,{metalness:0.7});
+        break;
+      }
+    }
+  }
+
+  /* ===== 5. MODERN CHARCOAL ROOF + WHITE FASCIA + WOOD GABLE ACCENT ===== */
+  const mode=document.getElementById('selRoof').value;
+  const ov=0.65, rise=1.65, ridgeY=TOP+rise;
+  const rMat=new THREE.MeshStandardMaterial({map:roofTex,roughness:0.55,metalness:0.25,side:THREE.DoubleSide});
+  const gableMat=mat(wallWhiteExt,{side:THREE.DoubleSide});
+  const mesh=(arr,m,uvScale=1)=>{
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
+    const uvs=[]; for(let i=0;i<arr.length;i+=3) uvs.push((arr[i]+arr[i+2])*0.22*uvScale,arr[i+1]*0.35*uvScale);
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+    g.computeVertexNormals(); const o=new THREE.Mesh(g,m); o.castShadow=true; o.receiveShadow=true; roofG.add(o);
+  };
+  if(mode==='front'){
+    const slope=rise/4, eave=TOP-ov*slope, x0=-ov,x1=8+ov,z0=-ov,z1=HD+ov,xm=4;
+    mesh([x0,eave,z0, xm,ridgeY,z0, xm,ridgeY,z1,  x0,eave,z0, xm,ridgeY,z1, x0,eave,z1,
+          xm,ridgeY,z0, x1,eave,z0, x1,eave,z1,  xm,ridgeY,z0, x1,eave,z1, xm,ridgeY,z1],rMat);
+    // Crisp white gables
+    const tv=[]; for(const z of [0,HD]) tv.push(0,TOP,z, 8,TOP,z, xm,ridgeY-0.02,z);
+    mesh(tv,gableMat);
+    // Modern warm wood vertical slats on front gable
+    for(let sx=2.6;sx<=5.4;sx+=0.22){
+      const hSlat=(1-Math.abs(sx-4)/4)*rise-0.18;
+      if(hSlat>0.2) addBox(roofG,0.08,hSlat,0.05,sx,TOP+hSlat/2+0.02,HD+0.04,oak);
+    }
+    // Crisp white fascia along eaves & ridge cap
+    addBox(roofG,0.06,0.16,z1-z0,x0,eave-0.04,HD/2,'#ffffff');
+    addBox(roofG,0.06,0.16,z1-z0,x1,eave-0.04,HD/2,'#ffffff');
+    addBox(roofG,0.16,0.08,z1-z0+0.04,xm,ridgeY+0.02,HD/2,'#252a30');
+  } else {
+    const slope=rise/(HD/2), eave=TOP-ov*slope, x0=-ov,x1=8+ov,z0=-ov,z1=HD+ov,zm=HD/2;
+    mesh([x0,eave,z0, x1,eave,z0, x1,ridgeY,zm,  x0,eave,z0, x1,ridgeY,zm, x0,ridgeY,zm,
+          x0,ridgeY,zm, x1,ridgeY,zm, x1,eave,z1,  x0,ridgeY,zm, x1,eave,z1, x0,eave,z1],rMat);
+    const tv=[]; for(const x of [0,8]) tv.push(x,TOP,0, x,TOP,HD, x,ridgeY-0.02,zm);
+    mesh(tv,gableMat);
+    addBox(roofG,x1-x0,0.16,0.06,4,eave-0.04,z0,'#ffffff');
+    addBox(roofG,x1-x0,0.16,0.06,4,eave-0.04,z1,'#ffffff');
+    addBox(roofG,x1-x0+0.04,0.08,0.16,4,ridgeY+0.02,zm,'#252a30');
+  }
+  // Lean-to charcoal roof + white fascia over 0.8 m bathroom projection (only if plan has projection)
+  if(hasProj){ const hi=FL+PH+0.3, lo=FL+PH-0.08, xa=0, xb=-1.12, za=bath.y-0.3, zb=bath.y+bath.h+0.3;
+    mesh([xa,hi,za, xb,lo,za, xb,lo,zb,  xa,hi,za, xb,lo,zb, xa,hi,zb],rMat);
+    addBox(roofG,0.05,0.12,zb-za,xb,lo-0.03,(za+zb)/2,'#ffffff'); }
+
+  /* ===== 6. MODERN EXTERIOR LANDSCAPING & DECOR ===== */
+  // White gravel perimeter strip around house (Muji / Nordic style)
+  addBox(decoG,10.2,0.025,HD+1.9,4,0.012,HD/2,'#e5e4df',{roughness:0.95});
+  if(hasProj) addBox(decoG,1.6,0.025,bath.h+1.2,-0.4,0.012,bath.y+bath.h/2,'#e5e4df',{roughness:0.95});
+  // Concrete stepping-stone pathways from exterior doors
+  for(const ed of extDoorCoords){
+    const sr=Math.atan2(-ed.dy,ed.dx);
+    for(let s=0;s<4;s++){
+      const dist=1.35+s*0.68;
+      addBox(decoG,1.1,0.04,0.45,ed.cx+ed.ox*dist,0.02,ed.cz+ed.oz*dist,'#e8e7e2',sr,{roughness:0.7});
+    }
+  }
+  // Modern planter boxes & shrubs along front facade
+  addBox(decoG,2.4,0.28,0.45,1.6,0.14,HD+0.5,'#f2f1ec');
+  for(const sx of [0.85,1.6,2.35]) addBush(decoG,sx,HD+0.5,0.26);
+  addBush(decoG,-1.6,7.0,0.32);
+  addBush(decoG,9.2,6.2,0.28);
+
+  // Room labels
+  for(const r of p.rooms) label(r.n,r.x+r.w/2,r.y+r.h/2);
+  applyVis();
+}
+window.cur3d=0;
+window.show3D=function(i){
+  if(!started) init();
+  window.cur3d=i;
+  document.querySelectorAll('#sub3d button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  build(PLANS[i]); requestAnimationFrame(resize);
+};
+document.querySelectorAll('#sub3d button').forEach((b,k)=>b.classList.toggle('on',k===0));
+if(document.getElementById('p3d').classList.contains('on')) window.show3D(0);
+</script>
+</body>
+</html>
